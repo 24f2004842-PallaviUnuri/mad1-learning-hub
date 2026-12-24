@@ -89,3 +89,33 @@ document.addEventListener("keydown", event => {
     }
   }
 });
+
+// Highlight the current heading in the page's section navigation.
+const sectionLinks = [...document.querySelectorAll(".section-nav-link")];
+if (sectionLinks.length) {
+  const sections = sectionLinks.map(link => ({
+    link,
+    heading: document.getElementById(decodeURIComponent(link.hash.slice(1)))
+  })).filter(section => section.heading);
+  let pending = false;
+  const updateSection = () => {
+    let current = sections[0];
+    for (const section of sections) {
+      if (section.heading.getBoundingClientRect().top <= 115) current = section;
+    }
+    sections.forEach(section => {
+      const active = section === current;
+      section.link.classList.toggle("current-section", active);
+      if (active) section.link.setAttribute("aria-current", "location");
+      else section.link.removeAttribute("aria-current");
+    });
+    pending = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (!pending) {
+      pending = true;
+      window.requestAnimationFrame(updateSection);
+    }
+  }, { passive: true });
+  updateSection();
+}

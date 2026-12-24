@@ -1,37 +1,60 @@
 const quizRoot = document.querySelector("#quizApp");
-const requestedSection = new URLSearchParams(window.location.search).get("section") || "weeks-1-4";
-const quizData = window.MAD1_QUIZ_BANKS?.[requestedSection];
+const quizParameters = new URLSearchParams(window.location.search);
+const requestedTopic = quizParameters.get("topic") || (quizParameters.has("section") ? "" : "web-fundamentals");
+const currentTopic = (window.MAD1_TOPICS || []).find(topic => topic.id === requestedTopic);
 
-document.querySelectorAll('.side-nav a[href^="practice.html?section="]').forEach(link => {
-  if (link.href.includes(`section=${requestedSection}`)) link.classList.add("active");
-});
+if (quizRoot && currentTopic) {
+  document.title = `${currentTopic.title} Practice | MAD Learning Hub`;
+  const bankScript = document.createElement("script");
+  bankScript.src = `data/${currentTopic.id}.js`;
+  bankScript.onload = () => {
+    const bank = window.MAD1_QUIZ_BANKS?.[currentTopic.id];
+    if (!bank || !Array.isArray(bank.questions)) {
+      quizRoot.textContent = "This topic’s question file could not be read. Please choose another topic.";
+      return;
+    }
+    renderQuiz(bank);
+  };
+  bankScript.onerror = () => {
+    quizRoot.textContent = "This topic’s questions could not be loaded. Return to the practice topics and try again.";
+  };
+  document.head.append(bankScript);
+} else if (quizRoot) {
+  renderQuiz(null);
+}
+
+function renderQuiz(quizData) {
 
 if (quizRoot && quizData && quizData.questions.length) {
   const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[char]);
+  const formatText = value => escapeHTML(String(value).replace(/\\r\\n|\\n|\\r/g, "\n"));
 
   quizRoot.innerHTML = `
     <div class="quiz-heading">
       <p class="section-kicker">MAD1 · TOPIC PRACTICE</p>
-      <h1>${escapeHTML(quizData.title)}</h1>
-      <p>${escapeHTML(quizData.description)}</p>
+      <h1>${escapeHTML(currentTopic.title)}</h1>
+      <p>${escapeHTML(currentTopic.description)}</p>
       <div class="quiz-progress" aria-live="polite">Choose one answer for each question, then check your work.</div>
     </div>
     <form id="quizForm">
       ${quizData.questions.map((question, index) => `
         <fieldset class="quiz-question" data-question="${escapeHTML(question.id)}">
           <legend><span class="question-number">${String(index + 1).padStart(2, "0")}</span><span>${escapeHTML(question.topic)}</span></legend>
-          <p class="question-prompt">${escapeHTML(question.prompt)}</p>
-          ${question.code ? `<pre class="question-code"><code>${escapeHTML(question.code)}</code></pre>` : ""}
-          ${question.supportingText ? `<p class="question-supporting">${escapeHTML(question.supportingText)}</p>` : ""}
+          <p class="question-prompt">${formatText(question.prompt)}</p>
+          ${question.code ? `<div class="quiz-code-card">
+            <div class="code-card-head"><span>Code example</span><button type="button" class="quiz-copy-button" aria-live="polite">Copy code</button></div>
+            <pre class="question-code"><code>${escapeHTML(question.code)}</code></pre>
+          </div>` : ""}
+          ${question.supportingText ? `<p class="question-supporting">${formatText(question.supportingText)}</p>` : ""}
           ${question.image ? `<figure class="question-image"><img src="${escapeHTML(question.image)}" alt="${escapeHTML(question.imageAlt || "Question image")}" loading="lazy"><figcaption>Question reference image</figcaption></figure>` : ""}
           <div class="answer-list">
             ${question.options.map(option => `
               <label class="answer-option">
                 <input type="radio" name="${escapeHTML(question.id)}" value="${escapeHTML(option.id)}">
                 <span class="answer-option-content">
-                  ${option.text ? `<span>${escapeHTML(option.text)}</span>` : ""}
+                  ${option.text ? `<span>${formatText(option.text)}</span>` : ""}
                   ${option.code ? `<code>${escapeHTML(option.code)}</code>` : ""}
                   ${option.image ? `<img src="${escapeHTML(option.image)}" alt="${escapeHTML(option.imageAlt || "Answer option image")}" loading="lazy">` : ""}
                 </span>
@@ -44,32 +67,44 @@ if (quizRoot && quizData && quizData.questions.length) {
       <div class="quiz-actions"><button type="submit" class="button button-primary">Check answers <span>✓</span></button><button type="button" id="resetQuiz" class="button button-secondary">Try again</button></div>
       <p id="quizResult" class="quiz-result" aria-live="polite"></p>
     </form>
-    <details class="question-help">
-      <summary>How do I add my own question?</summary>
-      <ol>
-        <li>Open <code>${escapeHTML(quizData.sourceFile)}</code> and copy one question object inside the <code>questions</code> list.</li>
-        <li>Give it a new <code>id</code>, then replace its topic, prompt, options, answer, and explanation.</li>
-        <li>Use option IDs like <code>a</code>, <code>b</code>, and put the correct ID in <code>answer</code>.</li>
-        <li>For a screenshot, save the image under <code>assets/images/questions/mad1/</code> and add its path to <code>image</code>. For code, add a <code>code</code> field.</li>
-        <li>Save, refresh this page, and push the changed files to GitHub when you want the live site updated.</li>
-      </ol>
-      <p>Copy this starter and change the values:</p>
-      <pre class="question-code"><code>${escapeHTML(`{
-  id: "my-question-01",
-  topic: "Topic name",
-  prompt: "Write your question here",
-  options: [
-    { id: "a", text: "First answer" },
-    { id: "b", text: "Second answer" }
-  ],
-  answer: ["a"],
-  explanation: "Explain why this is correct."
-}`)}</code></pre>
-      <p>Example: <code>image: "../assets/images/questions/mad1/my-question.png"</code>. Leave out image or code fields when you don’t need them.</p>
-    </details>
   `;
 
   const form = quizRoot.querySelector("#quizForm");
+  const copyTimers = new WeakMap();
+  quizRoot.querySelectorAll(".quiz-copy-button").forEach(button => {
+    button.addEventListener("click", async () => {
+      const code = button.closest(".quiz-code-card").querySelector("code").textContent;
+      let copied = false;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(code);
+          copied = true;
+        }
+      } catch {
+        // Try the selection fallback when clipboard access is unavailable.
+      }
+      if (!copied) {
+        const field = document.createElement("textarea");
+        field.value = code;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.append(field);
+        field.select();
+        try {
+          copied = document.execCommand("copy");
+        } catch {
+          copied = false;
+        } finally {
+          field.remove();
+          button.focus();
+        }
+      }
+      button.textContent = copied ? "Copied!" : "Copy unavailable";
+      clearTimeout(copyTimers.get(button));
+      copyTimers.set(button, setTimeout(() => { button.textContent = "Copy code"; }, 1800));
+    });
+  });
   form.addEventListener("submit", event => {
     event.preventDefault();
     let answered = 0;
@@ -114,22 +149,19 @@ if (quizRoot && quizData && quizData.questions.length) {
 }
 
 if (quizRoot && (!quizData || !quizData.questions.length)) {
-  const sectionName = quizData?.title || "This practice section";
-  const sourceLink = quizData?.sourceFile ? quizData.sourceFile.replace(/^quizzes\//, "") : "index.html";
+  const sectionName = currentTopic?.title || "Unknown topic";
   quizRoot.innerHTML = `
     <div class="quiz-heading">
       <p class="section-kicker">MAD1 · TOPIC PRACTICE</p>
       <h1>${String(sectionName).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char])}</h1>
-      <p>No questions have been added to this set yet.</p>
+      <p>${currentTopic ? "No questions have been added to this topic yet." : "Choose a topic from the practice library."}</p>
     </div>
     <div class="quiz-empty">
       <span class="note-emoji">✦</span>
-      <h2>Ready for your questions</h2>
-      <p>Add questions to this section’s separate bank file:</p>
-      <code>${String(quizData?.sourceFile || "Choose a section from the practice library").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char])}</code>
-      <p>Copy a question object from <code>quizzes/data/weeks-1-4.js</code> into this file’s <code>questions</code> list, then edit the question and answers.</p>
-      <p><a class="button button-primary" href="${sourceLink}">Open the question file <span>↗</span></a></p>
-      <a href="index.html">← Back to all practice sections</a>
+      <h2>${currentTopic ? "Questions coming soon" : "Topic not found"}</h2>
+      <p>${currentTopic ? "There are no practice questions in this topic yet." : "Select an available topic from the practice library."}</p>
+      <a href="index.html">← Back to all practice topics</a>
     </div>
   `;
+}
 }

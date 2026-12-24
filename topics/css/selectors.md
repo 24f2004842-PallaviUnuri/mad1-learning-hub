@@ -47,7 +47,6 @@ We cannot always use a general element selector because it might affect every bu
 
 This is where different CSS selectors become useful.
 
-**As explained in the video:** The challenge with CSS is not just knowing which properties are available, but also knowing which selectors are available and when to use them.
 
 ## HTML example used to understand selectors
 

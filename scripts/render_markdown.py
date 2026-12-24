@@ -1,5 +1,6 @@
-from html import escape
+from html import escape, unescape
 from pathlib import Path
+import re
 
 import markdown
 
@@ -38,6 +39,22 @@ def render_page(title: str, body: str, current_file: Path) -> str:
             f'<span class="nav-icon purple">◈</span> {escape(topic_title)}</a>'
         )
     topic_navigation = "\n        ".join(topic_links)
+    section_links = []
+    for anchor, heading in re.findall(r'<h1 id="([^"]+)">([^<]+)</h1>', body):
+        heading = unescape(heading)
+        if not re.match(r"^\d+\.(?:\d+)?\s", heading):
+            continue
+        subsection = " subsection" if re.match(r"^\d+\.\d+\s", heading) else ""
+        section_links.append(
+            f'<a class="section-nav-link{subsection}" href="#{escape(anchor)}">{escape(heading)}</a>'
+        )
+    section_navigation = ""
+    if section_links:
+        section_navigation = (
+            '<p class="nav-label">ON THIS PAGE</p>\n        '
+            + "\n        ".join(section_links)
+        )
+    section_class = " with-section-nav" if section_links else ""
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -62,18 +79,14 @@ def render_page(title: str, body: str, current_file: Path) -> str:
         <a class="nav-link" href="index.html"><span class="nav-icon orange">▣</span> CSS overview</a>
         {topic_navigation}
         <a class="nav-link" href="../../quizzes/index.html"><span class="nav-icon orange">✓</span> Practice questions</a>
-        <p class="nav-label">MORE CSS TOPICS</p>
-        <span class="nav-link muted"><span class="nav-icon">□</span> Box model <small>Soon</small></span>
-        <span class="nav-link muted"><span class="nav-icon">↔</span> Flexbox <small>Soon</small></span>
-        <span class="nav-link muted"><span class="nav-icon">▦</span> Grid <small>Soon</small></span>
-        <span class="nav-link muted"><span class="nav-icon">◉</span> Responsive design <small>Soon</small></span>
+        {section_navigation}
       </nav>
       <div class="sidebar-note"><span class="note-emoji">✦</span><strong>Keep learning!</strong><p>Small steps. Strong foundations.</p></div>
       <div class="sidebar-footer">Made with <span>♥</span> for MAD</div>
     </aside>
     <main class="main-area">
       <header class="topbar"><button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button><a class="breadcrumb" href="index.html">CSS <span>/</span> {safe_title}</a><div class="top-actions"><button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">☼</button></div></header>
-      <article class="lesson-content markdown-content">{body}</article>
+      <article class="lesson-content markdown-content{section_class}">{body}</article>
       <footer class="page-footer"><span>© MAD Learning Hub</span><a href="../../index.html">Back to home ↑</a></footer>
     </main>
   </div>

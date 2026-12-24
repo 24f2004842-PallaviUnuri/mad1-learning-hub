@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Choose a MAD1 practice section by week or question type.">
+  <title>MAD1 Practice Questions | MAD Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/app.js" defer></script>
+</head>
+<body>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html" aria-label="MAD Learning Hub home"><span class="brand-mark">&lt;/&gt;</span><span><strong>MAD</strong><small>Learning Hub</small></span></a>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link" href="../index.html"><span class="nav-icon">⌂</span> Home</a>
+        <p class="nav-label">LEARNING PATHS</p>
+        <a class="nav-link" href="../topics/css/index.html"><span class="nav-icon purple">◈</span> CSS notes</a>
+        <a class="nav-link active" href="index.html"><span class="nav-icon orange">✓</span> Practice questions</a>
+      </nav>
+      <div class="sidebar-note"><span class="note-emoji">✦</span><strong>Keep learning!</strong><p>Small steps. Strong foundations.</p></div>
+      <div class="sidebar-footer">Made with <span>♥</span> for MAD</div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button><a class="breadcrumb" href="../index.html">Home <span>/</span> Practice questions</a><div class="top-actions"><button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">☼</button></div></header>
+      <article class="quiz-page">
+        <div class="quiz-heading">
+          <p class="section-kicker">MAD1 · PRACTICE LIBRARY</p>
+          <h1>Choose a practice section</h1>
+          <p>Pick a week range or practise the numerical questions together.</p>
+        </div>
+        <div class="quiz-section-grid">
+          <a class="quiz-section-card" href="practice.html?section=weeks-1-4"><span class="section-card-number">01</span><h2>Weeks 1–4</h2><p>Web foundations, logging, CSS specificity, and more.</p><span class="section-card-link">Open practice <b>↗</b></span></a>
+          <a class="quiz-section-card" href="practice.html?section=numerical"><span class="section-card-number">∑</span><h2>Numerical</h2><p>Keep numerical problems together for focused practice.</p><span class="section-card-link">Open practice <b>↗</b></span></a>
+          <a class="quiz-section-card" href="practice.html?section=weeks-5-8"><span class="section-card-number">02</span><h2>Weeks 5–8</h2><p>Practice questions from the middle part of the course.</p><span class="section-card-link">Open practice <b>↗</b></span></a>
+          <a class="quiz-section-card" href="practice.html?section=weeks-9-10"><span class="section-card-number">03</span><h2>Weeks 9–10</h2><p>Practice questions from the final weeks.</p><span class="section-card-link">Open practice <b>↗</b></span></a>
+        </div>
+        <details class="question-help"><summary>Where do I add questions?</summary><p>Each section has its own question file in <code>quizzes/data/</code>. Open the matching file, copy a question object from <code>weeks-1-4.js</code>, and add it to that section’s <code>questions</code> list. Weeks 1–4 already has three examples and a full starter guide.</p></details>
+      </article>
+      <footer class="page-footer"><span>© MAD Learning Hub</span><a href="../index.html">Back to home ↑</a></footer>
+    </main>
+  </div>
+</body>
+</html>

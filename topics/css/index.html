@@ -1,104 +1,62 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CSS Learning Path | MAD-1 Learning Hub</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CSS notes and learning topics, organized for steady progress.">
+  <title>CSS Foundations | MAD Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/style.css"><script src="../../assets/js/app.js" defer></script>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script src="../../assets/js/app.js" defer></script>
 </head>
 <body>
-<div class="app-shell">
-  <aside class="sidebar">
-    <a class="brand" href="../../index.html"><span class="brand-mark">&lt;/&gt;</span><span><strong>MAD-1</strong><small>Learning Hub</small></span></a>
-    <nav class="side-nav" aria-label="CSS navigation">
-      <a class="nav-link" href="../../index.html"><span class="nav-icon">⌂</span> Home</a>
-      <p class="nav-label">CSS LEARNING PATH</p>
-      <a class="nav-link active" href="#overview">Overview</a>
-      <a class="nav-link" href="#selectors">CSS selectors</a>
-      <a class="nav-link" href="#combinators">Combinators</a>
-      <a class="nav-link" href="#pseudo">Pseudo-classes</a>
-      <a class="nav-link" href="#attributes">Attribute selectors</a>
-      <a class="nav-link" href="#next">What's next</a>
-    </nav>
-    <div class="sidebar-note"><span class="note-emoji">✦</span><strong>Keep learning!</strong><p>Small steps. Strong foundations.</p></div>
-    <div class="sidebar-footer">Made with <span>♥</span> for MAD-1</div>
-  </aside>
-  <main class="main-area">
-    <header class="topbar"><a class="breadcrumb" href="../../index.html">Home <span>/</span> CSS</a><div class="top-actions"><button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☼</button></div></header>
-    <article class="lesson-content">
-      <div class="eyebrow"><span class="eyebrow-dot"></span> LEARNING PATH · FRONTEND</div>
-      <section id="overview" class="lesson-intro"><p class="section-kicker">SUBJECT 02</p><h1>CSS <em>foundations.</em></h1><p class="hero-description">Learn how to control the presentation of web pages — from selecting elements to creating flexible, responsive layouts.</p><div class="lesson-tags"><span>Beginner friendly</span><span>Notes & examples</span><span>Quick reference</span></div></section>
-      <section class="lesson-section" id="selectors"><p class="section-kicker">01 · THE BASICS</p><h2>CSS selectors</h2><p>A CSS selector identifies the HTML element or elements that a set of CSS declarations will style. Think of a selector as the part of a CSS rule that answers: <strong>“Which elements should receive these styles?”</strong></p>
-        <div class="code-card"><div class="code-card-head"><span>CSS · Basic rule</span><button class="copy-button">Copy code</button></div><pre><code>h1 {
-  color: rebeccapurple;
-  font-size: 2rem;
-}</code></pre></div>
-        <div class="info-callout"><b>Remember</b><p>A CSS rule consists of a selector and a declaration block. Each declaration contains a property and a value.</p></div>
-        <h3>Common basic selectors</h3>
-        <div class="table-wrap"><table><thead><tr><th>Selector</th><th>Example</th><th>Selects</th></tr></thead><tbody>
-          <tr><td>Universal</td><td><code>*</code></td><td>All elements</td></tr>
-          <tr><td>Type</td><td><code>p</code></td><td>All paragraph elements</td></tr>
-          <tr><td>Class</td><td><code>.card</code></td><td>Elements with class="card"</td></tr>
-          <tr><td>ID</td><td><code>#header</code></td><td>The element with id="header"</td></tr>
-          <tr><td>Grouping</td><td><code>h1, h2</code></td><td>All h1 and h2 elements</td></tr>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../../index.html" aria-label="MAD Learning Hub home"><span class="brand-mark">&lt;/&gt;</span><span><strong>MAD</strong><small>Learning Hub</small></span></a>
+      <nav class="side-nav" aria-label="CSS navigation">
+        <a class="nav-link" href="../../index.html"><span class="nav-icon">⌂</span> Home</a>
+        <p class="nav-label">CSS LEARNING PATH</p>
+        <a class="nav-link active" href="index.html"><span class="nav-icon orange">▣</span> CSS overview</a>
+        <a class="nav-link" href="selectors.html"><span class="nav-icon purple">◈</span> CSS selectors</a>
+        <a class="nav-link" href="../../quizzes/index.html"><span class="nav-icon orange">✓</span> Practice questions</a>
+        <p class="nav-label">MORE CSS TOPICS</p>
+        <span class="nav-link muted"><span class="nav-icon">□</span> Box model <small>Soon</small></span>
+        <span class="nav-link muted"><span class="nav-icon">↔</span> Flexbox <small>Soon</small></span>
+        <span class="nav-link muted"><span class="nav-icon">▦</span> Grid <small>Soon</small></span>
+        <span class="nav-link muted"><span class="nav-icon">◉</span> Responsive design <small>Soon</small></span>
+      </nav>
+      <div class="sidebar-note"><span class="note-emoji">✦</span><strong>Keep learning!</strong><p>Small steps. Strong foundations.</p></div>
+      <div class="sidebar-footer">Made with <span>♥</span> for MAD</div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button><a class="breadcrumb" href="../../index.html">Home <span>/</span> CSS</a><div class="top-actions"><button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">☼</button></div></header>
+      <article class="lesson-content markdown-content">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> LEARNING PATH · FRONTEND</div>
+        <h1>CSS foundations</h1>
+        <p>Learn how to control the presentation of web pages, from selecting elements to creating flexible, responsive layouts.</p>
+        <div class="lesson-tags"><span>Beginner friendly</span><span>Notes & examples</span><span>Quick reference</span></div>
+        <h2>CSS topics</h2>
+        <p>Each lesson has its own Markdown source file, so you can add topics as your notes grow.</p>
+        <p><a href="../../quizzes/index.html">Try the MAD1 practice questions ↗</a></p>
+        <div class="table-wrap"><table><thead><tr><th>Topic</th><th>What you’ll learn</th><th>Notes</th></tr></thead><tbody>
+          <tr><td>CSS selectors</td><td>Basic, combined, pseudo-class, pseudo-element, and attribute selectors.</td><td><a href="selectors.html">Read the selector notes ↗</a></td></tr>
+          <tr><td>Box model</td><td>Content, padding, borders, margins, and sizing.</td><td>Coming soon</td></tr>
+          <tr><td>Flexbox</td><td>Arrange items along a flexible row or column.</td><td>Coming soon</td></tr>
+          <tr><td>Grid</td><td>Build two-dimensional layouts with rows and columns.</td><td>Coming soon</td></tr>
+          <tr><td>Responsive design</td><td>Adapt layouts to different screens and user preferences.</td><td>Coming soon</td></tr>
         </tbody></table></div>
-      </section>
-      <section class="lesson-section" id="combinators"><p class="section-kicker">02 · RELATIONSHIPS</p><h2>Combinators</h2><p>Combinators describe a relationship between selectors. They help target elements based on where they appear in the document tree.</p>
-        <div class="table-wrap"><table><thead><tr><th>Combinator</th><th>Example</th><th>Meaning</th></tr></thead><tbody>
-          <tr><td>Descendant</td><td><code>.card p</code></td><td>Any p inside .card</td></tr>
-          <tr><td>Child</td><td><code>.card &gt; p</code></td><td>A p that is a direct child of .card</td></tr>
-          <tr><td>Next sibling</td><td><code>h2 + p</code></td><td>The first p immediately after h2</td></tr>
-          <tr><td>Following sibling</td><td><code>h2 ~ p</code></td><td>Every p sibling after h2</td></tr>
-        </tbody></table></div>
-        <div class="code-card"><div class="code-card-head"><span>CSS · Combinator examples</span><button class="copy-button">Copy code</button></div><pre><code>/* Descendant: any paragraph inside .card */
-.card p {
-  line-height: 1.7;
-}
-
-/* Child: only direct paragraph children */
-.card > p {
-  color: #7047d8;
-}
-
-/* Adjacent sibling: the first paragraph after h2 */
-h2 + p {
-  margin-top: 0;
-}</code></pre></div>
-      </section>
-      <section class="lesson-section" id="pseudo"><p class="section-kicker">03 · INTERACTION & STATE</p><h2>Pseudo-classes</h2><p>A pseudo-class selects an element based on its state, position or relationship with other elements. It starts with a colon (<code>:</code>).</p>
-        <div class="table-wrap"><table><thead><tr><th>Pseudo-class</th><th>What it matches</th></tr></thead><tbody>
-          <tr><td><code>:hover</code></td><td>An element while the pointer is over it</td></tr>
-          <tr><td><code>:focus</code></td><td>An element that currently has focus</td></tr>
-          <tr><td><code>:first-child</code></td><td>An element that is the first child of its parent</td></tr>
-          <tr><td><code>:last-child</code></td><td>An element that is the last child of its parent</td></tr>
-          <tr><td><code>:nth-child(n)</code></td><td>An element based on its position among siblings</td></tr>
-          <tr><td><code>:checked</code></td><td>A checked checkbox or radio input</td></tr>
-        </tbody></table></div>
-        <div class="code-card"><div class="code-card-head"><span>CSS · Interactive states</span><button class="copy-button">Copy code</button></div><pre><code>.button:hover {
-  transform: translateY(-2px);
-}
-
-input:focus {
-  outline: 2px solid #7846e8;
-}
-
-li:first-child {
-  font-weight: 700;
-}</code></pre></div>
-      </section>
-      <section class="lesson-section" id="attributes"><p class="section-kicker">04 · TARGETING ATTRIBUTES</p><h2>Attribute selectors</h2><p>Attribute selectors match elements based on the presence or value of an HTML attribute.</p>
-        <div class="table-wrap"><table><thead><tr><th>Selector</th><th>Meaning</th></tr></thead><tbody>
-          <tr><td><code>[disabled]</code></td><td>Has a disabled attribute</td></tr>
-          <tr><td><code>[type="email"]</code></td><td>type attribute equals email</td></tr>
-          <tr><td><code>[href^="https"]</code></td><td>href starts with https</td></tr>
-          <tr><td><code>[href$=".pdf"]</code></td><td>href ends with .pdf</td></tr>
-          <tr><td><code>[class*="btn"]</code></td><td>class contains btn</td></tr>
-        </tbody></table></div>
-      </section>
-      <section class="lesson-section next-panel" id="next"><p class="section-kicker">UP NEXT</p><h2>Continue your CSS journey</h2><p>Next, add dedicated lessons for the box model, display and positioning, Flexbox, Grid and responsive design.</p><a class="button button-primary" href="../../index.html">Back to all subjects <span>↗</span></a></section>
-      <footer class="page-footer"><span>© MAD-1 Learning Hub</span><a href="../../index.html">Back to home ↑</a></footer>
-    </article>
-  </main>
-</div>
-</body></html>
+        <h2>Adding another CSS note</h2>
+        <ol>
+          <li>Create a Markdown file in <code>topics/css/</code>, such as <code>flexbox.md</code>.</li>
+          <li>Add Jekyll front matter with a title, <code>layout: default</code>, and a permalink ending in <code>.html</code>.</li>
+          <li>Add a link to it in this topic list and the shared sidebar in <code>_layouts/default.html</code>.</li>
+        </ol>
+      </article>
+      <footer class="page-footer"><span>© MAD Learning Hub</span><a href="../../index.html">Back to home ↑</a></footer>
+    </main>
+  </div>
+</body>
+</html>

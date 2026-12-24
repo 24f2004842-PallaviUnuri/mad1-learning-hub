@@ -6,7 +6,12 @@ const topicCards = [...document.querySelectorAll(".topic-card")];
 const noResults = document.querySelector("#noResults");
 
 // Theme preference is stored locally in the browser.
-const savedTheme = localStorage.getItem("mad1-theme");
+let savedTheme = "light";
+try {
+  savedTheme = localStorage.getItem("mad1-theme") || "light";
+} catch {
+  // The site can also be opened directly from disk, where storage may be blocked.
+}
 if (savedTheme === "dark") document.body.classList.add("dark");
 if (themeButton) {
   themeButton.textContent = document.body.classList.contains("dark") ? "☾" : "☼";
@@ -14,7 +19,11 @@ if (themeButton) {
     document.body.classList.toggle("dark");
     const dark = document.body.classList.contains("dark");
     themeButton.textContent = dark ? "☾" : "☼";
-    localStorage.setItem("mad1-theme", dark ? "dark" : "light");
+    try {
+      localStorage.setItem("mad1-theme", dark ? "dark" : "light");
+    } catch {
+      // Theme still works for this page view if storage is unavailable.
+    }
   });
 }
 

@@ -1,0 +1,1619 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CSS selector notes and examples.">
+  <title>CSS Selectors | MAD Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script src="../../assets/js/app.js" defer></script>
+</head>
+<body>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../../index.html" aria-label="MAD Learning Hub home"><span class="brand-mark">&lt;/&gt;</span><span><strong>MAD</strong><small>Learning Hub</small></span></a>
+      <nav class="side-nav" aria-label="CSS navigation">
+        <a class="nav-link" href="../../index.html"><span class="nav-icon">⌂</span> Home</a>
+        <p class="nav-label">CSS LEARNING PATH</p>
+        <a class="nav-link" href="index.html"><span class="nav-icon orange">▣</span> CSS overview</a>
+        <a class="nav-link active" href="selectors.html"><span class="nav-icon purple">◈</span> CSS Selectors</a>
+        <a class="nav-link" href="../../quizzes/index.html"><span class="nav-icon orange">✓</span> Practice questions</a>
+        <p class="nav-label">MORE CSS TOPICS</p>
+        <span class="nav-link muted"><span class="nav-icon">□</span> Box model <small>Soon</small></span>
+        <span class="nav-link muted"><span class="nav-icon">↔</span> Flexbox <small>Soon</small></span>
+        <span class="nav-link muted"><span class="nav-icon">▦</span> Grid <small>Soon</small></span>
+        <span class="nav-link muted"><span class="nav-icon">◉</span> Responsive design <small>Soon</small></span>
+      </nav>
+      <div class="sidebar-note"><span class="note-emoji">✦</span><strong>Keep learning!</strong><p>Small steps. Strong foundations.</p></div>
+      <div class="sidebar-footer">Made with <span>♥</span> for MAD</div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button><a class="breadcrumb" href="index.html">CSS <span>/</span> CSS Selectors</a><div class="top-actions"><button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">☼</button></div></header>
+      <article class="lesson-content markdown-content"><h1 id="css-selectors">CSS SELECTORS</h1>
+<hr>
+<h1 id="1-introduction-to-css-selectors">1. Introduction to CSS Selectors</h1>
+<h2 id="what-are-css-selectors">What are CSS Selectors?</h2>
+<p>CSS selectors are patterns used to select HTML elements that we want to style.</p>
+<p>Whenever we write CSS, we need to tell the browser two things:</p>
+<ol>
+<li><strong>Which elements should be selected?</strong></li>
+<li><strong>What styles should be applied to those elements?</strong></li>
+</ol>
+<p>For example:</p>
+<pre><code class="language-css">p {
+    color: red;
+}
+</code></pre>
+<p>Here:
+- <code>p</code> is the selector.
+- <code>color: red</code> is the declaration.
+- The browser selects all paragraph elements and changes their text color to red.</p>
+<h3 id="why-are-selectors-important">Why are selectors important?</h3>
+<p>Imagine a webpage containing:
+- 10 paragraphs
+- 5 buttons
+- 4 div elements
+- 3 input fields</p>
+<p>What if we want to change the background of only one particular button?</p>
+<p>We cannot always use a general element selector because it might affect every button.</p>
+<p>This is where different CSS selectors become useful.</p>
+<p><strong>As explained in the video:</strong> The challenge with CSS is not just knowing which properties are available, but also knowing which selectors are available and when to use them.</p>
+<h2 id="html-example-used-to-understand-selectors">HTML example used to understand selectors</h2>
+<p>Throughout the examples, consider this HTML:</p>
+<pre><code class="language-html">&lt;div class=&quot;red&quot;&gt;
+    This is a div.
+
+    &lt;span&gt;
+        This is a span.
+        &lt;b&gt;Nested text&lt;/b&gt;
+    &lt;/span&gt;
+&lt;/div&gt;
+
+&lt;ul&gt;
+    &lt;li class=&quot;red&quot;&gt;Item 1&lt;/li&gt;
+    &lt;li&gt;Item 2&lt;/li&gt;
+    &lt;li&gt;Item 3&lt;/li&gt;
+    &lt;li&gt;Item 4&lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+<hr>
+<h1 id="2-basic-css-selectors">2. Basic CSS Selectors</h1>
+<p>These are the fundamental selectors that we use frequently when styling webpages.</p>
+<h2 id="21-universal-selector">2.1 Universal Selector (<code>*</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">* {
+    background-color: red;
+}
+</code></pre>
+<ul>
+<li>The universal selector selects every single element on the webpage.</li>
+<li>It is represented by an asterisk (<code>*</code>).</li>
+<li>It applies the specified styles to all matching HTML elements.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code class="language-html">&lt;h1&gt;Welcome&lt;/h1&gt;
+&lt;p&gt;Hello World&lt;/p&gt;
+&lt;div&gt;Content&lt;/div&gt;
+&lt;button&gt;Click Me&lt;/button&gt;
+</code></pre>
+<pre><code class="language-css">* {
+    color: red;
+}
+</code></pre>
+<p>All the elements will have red-colored text.</p>
+<p><strong>Remember:</strong> <code>*</code> means select everything.</p>
+<h2 id="22-type-selector-element-selector">2.2 Type Selector (Element Selector)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">div {
+    background-color: red;
+}
+</code></pre>
+<ul>
+<li>Selects elements based on their HTML tag name.</li>
+<li>We simply write the name of the HTML element.</li>
+<li>All elements of that particular type will be selected.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code class="language-css">p {
+    color: blue;
+}
+
+div {
+    background-color: yellow;
+}
+
+li {
+    font-size: 20px;
+}
+</code></pre>
+<p>Here:
+- <code>p</code> selects all paragraph elements.
+- <code>div</code> selects all div elements.
+- <code>li</code> selects all list items.</p>
+<p><strong>Important observation from the video:</strong> Selecting an element by its type is not always useful when we want different elements of the same type to have different styles.</p>
+<p>For example, if we have five div elements but want to style only two of them, a class selector gives us more flexibility.</p>
+<h2 id="23-class-selector">2.3 Class Selector (<code>.</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">.red {
+    background-color: red;
+}
+</code></pre>
+<ul>
+<li>Selects elements having a particular class.</li>
+<li>A class selector starts with a dot (<code>.</code>).</li>
+<li>The dot is followed by the class name.</li>
+<li>Multiple HTML elements can share the same class.</li>
+</ul>
+<p><strong>HTML:</strong></p>
+<pre><code class="language-html">&lt;div class=&quot;red&quot;&gt;First Div&lt;/div&gt;
+&lt;p class=&quot;red&quot;&gt;First Paragraph&lt;/p&gt;
+&lt;button class=&quot;red&quot;&gt;Click Me&lt;/button&gt;
+</code></pre>
+<p><strong>CSS:</strong></p>
+<pre><code class="language-css">.red {
+    background-color: red;
+}
+</code></pre>
+<p>All three elements receive the same background color.</p>
+<h3 id="why-are-class-selectors-commonly-used">Why are class selectors commonly used?</h3>
+<p>As discussed in the video, classes are flexible because:
+- We can apply the same class to multiple elements.
+- We can apply multiple classes to one element.
+- We can style different HTML element types using the same class.
+- We can reuse the same styles wherever required.</p>
+<p><strong>Remember:</strong> A class selector starts with <code>.</code></p>
+<h2 id="24-id-selector">2.4 ID Selector (<code>#</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">#blue {
+    background-color: blue;
+}
+</code></pre>
+<ul>
+<li>Selects an element using its ID attribute.</li>
+<li>An ID selector starts with a hash (<code>#</code>).</li>
+<li>The hash is followed by the ID name.</li>
+</ul>
+<p><strong>HTML:</strong></p>
+<pre><code class="language-html">&lt;span id=&quot;blue&quot;&gt;This is a span&lt;/span&gt;
+</code></pre>
+<p><strong>CSS:</strong></p>
+<pre><code class="language-css">#blue {
+    background-color: blue;
+}
+</code></pre>
+<p>Only the element with the ID <code>blue</code> is selected.</p>
+<h3 id="class-vs-id">Class vs ID</h3>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Starts with <code>.</code></td>
+<td>Starts with <code>#</code></td>
+</tr>
+<tr>
+<td>Can be reused across elements</td>
+<td>Should be unique within a page</td>
+</tr>
+<tr>
+<td>Can be applied to multiple elements</td>
+<td>Intended to identify one element</td>
+</tr>
+<tr>
+<td>Commonly used for styling</td>
+<td>Often used for unique identification</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Best practice:</strong> Prefer classes for reusable styling instead of relying heavily on ID selectors.</p>
+<hr>
+<h1 id="3-combining-css-selectors">3. Combining CSS Selectors</h1>
+<p>Sometimes we need to select elements based on multiple conditions.</p>
+<p>CSS allows us to combine selectors to achieve this.</p>
+<p>There are two important ways of combining selectors:</p>
+<ol>
+<li>AND operation</li>
+<li>OR operation</li>
+</ol>
+<h2 id="31-and-selector-combining-without-spaces">3.1 AND Selector (Combining Without Spaces)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">div.red {
+    background-color: red;
+}
+</code></pre>
+<ul>
+<li>Selects elements that match all the specified selector conditions.</li>
+<li>Multiple selectors are written together without spaces.</li>
+<li>Every condition must be satisfied.</li>
+</ul>
+<p><strong>HTML:</strong></p>
+<pre><code class="language-html">&lt;div class=&quot;red&quot;&gt;First Div&lt;/div&gt;
+
+&lt;div&gt;Second Div&lt;/div&gt;
+
+&lt;p class=&quot;red&quot;&gt;Paragraph&lt;/p&gt;
+</code></pre>
+<p><strong>CSS:</strong></p>
+<pre><code class="language-css">div.red {
+    background-color: red;
+}
+</code></pre>
+<p>Only the first div is selected because:
+- It is a <code>div</code>.
+- It has the <code>red</code> class.</p>
+<p>The paragraph is not selected because it is not a div.</p>
+<h3 id="multiple-conditions">Multiple conditions</h3>
+<pre><code class="language-css">div.red.green-text {
+    color: green;
+    background-color: red;
+}
+</code></pre>
+<p>The selected element must:
+- Be a div.
+- Have the <code>red</code> class.
+- Have the <code>green-text</code> class.</p>
+<p>All conditions must match.</p>
+<p><strong>Important:</strong> There should be no space between the selectors when performing this AND operation.</p>
+<h2 id="32-or-selector-comma">3.2 OR Selector (Comma <code>,</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">span, li {
+    background-color: red;
+}
+</code></pre>
+<ul>
+<li>Selects elements that match any selector in the list.</li>
+<li>A comma separates individual selectors.</li>
+<li>If an element matches even one selector, the style is applied.</li>
+</ul>
+<p><strong>HTML:</strong></p>
+<pre><code class="language-html">&lt;span&gt;Hello&lt;/span&gt;
+
+&lt;li&gt;Item 1&lt;/li&gt;
+
+&lt;div&gt;Content&lt;/div&gt;
+</code></pre>
+<p><strong>CSS:</strong></p>
+<pre><code class="language-css">span, li {
+    color: red;
+}
+</code></pre>
+<p>Both the span and li elements receive red text.</p>
+<h3 id="combining-different-selectors">Combining different selectors</h3>
+<pre><code class="language-css">span, li.red {
+    background-color: yellow;
+}
+</code></pre>
+<p>This selects:
+- Every span element.
+- Only those li elements having the <code>red</code> class.</p>
+<p><strong>Remember:</strong>
+- No space between selectors = AND.
+- Comma between selectors = OR.</p>
+<hr>
+<h1 id="4-combinator-selectors">4. Combinator Selectors</h1>
+<p>Combinators help us select elements based on their relationship with other HTML elements.</p>
+<p>For example:
+- Elements inside another element.
+- Direct children of an element.
+- Elements that come after another element.
+- The next immediate sibling.</p>
+<p>There are four important combinators covered in the video.</p>
+<h2 id="41-descendant-selector-space">4.1 Descendant Selector (Space)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">ul li {
+    background-color: red;
+}
+</code></pre>
+<ul>
+<li>Selects elements that are descendants of the first element.</li>
+<li>A space separates the parent selector and descendant selector.</li>
+<li>The selected element can be at any level inside the parent.</li>
+<li>It does not have to be a direct child.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code class="language-html">&lt;div&gt;
+    &lt;span&gt;
+        &lt;b&gt;Nested Text&lt;/b&gt;
+    &lt;/span&gt;
+&lt;/div&gt;
+</code></pre>
+<pre><code class="language-css">div b {
+    color: red;
+}
+</code></pre>
+<p>The <code>b</code> element is selected even though it is inside a span, which is itself inside a div.</p>
+<h3 id="important-distinction">Important distinction</h3>
+<pre><code class="language-css">div b
+</code></pre>
+<p>Selects every <code>b</code> element inside a div, regardless of nesting depth.</p>
+<p><strong>Remember:</strong> Space means descendant, not necessarily direct child.</p>
+<h2 id="42-direct-child-selector">4.2 Direct Child Selector (<code>&gt;</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">div &gt; span {
+    color: red;
+}
+</code></pre>
+<ul>
+<li>Selects elements that are direct children of the first element.</li>
+<li>It uses the greater-than symbol (<code>&gt;</code>).</li>
+<li>The selected element must be immediately nested inside the specified parent.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code class="language-html">&lt;div&gt;
+    &lt;span&gt;
+        &lt;b&gt;Nested Text&lt;/b&gt;
+    &lt;/span&gt;
+&lt;/div&gt;
+</code></pre>
+<pre><code class="language-css">div &gt; span {
+    color: red;
+}
+</code></pre>
+<p>The span is selected because it is a direct child of the div.</p>
+<p>But:</p>
+<pre><code class="language-css">div &gt; b {
+    color: red;
+}
+</code></pre>
+<p>The b element is not selected because it is not a direct child of the div.</p>
+<h3 id="descendant-vs-direct-child">Descendant vs Direct Child</h3>
+<table>
+<thead>
+<tr>
+<th>Descendant (<code></code>)</th>
+<th>Direct Child (<code>&gt;</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Selects elements at any nesting level</td>
+<td>Selects only immediate children</td>
+</tr>
+<tr>
+<td>Can select children, grandchildren, etc.</td>
+<td>Cannot select grandchildren directly</td>
+</tr>
+<tr>
+<td><code>div b</code></td>
+<td><code>div &gt; b</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="43-general-sibling-selector">4.3 General Sibling Selector (<code>~</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">li.red ~ li {
+    background-color: red;
+}
+</code></pre>
+<ul>
+<li>Selects siblings of the first element that come after it.</li>
+<li>Uses the tilde (<code>~</code>) symbol.</li>
+<li>All matching following siblings are selected.</li>
+<li>Elements must share the same parent.</li>
+</ul>
+<p><strong>HTML:</strong></p>
+<pre><code class="language-html">&lt;ul&gt;
+    &lt;li&gt;Item 1&lt;/li&gt;
+    &lt;li class=&quot;red&quot;&gt;Item 2&lt;/li&gt;
+    &lt;li&gt;Item 3&lt;/li&gt;
+    &lt;li&gt;Item 4&lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+<p><strong>CSS:</strong></p>
+<pre><code class="language-css">li.red ~ li {
+    color: red;
+}
+</code></pre>
+<p>Result:
+- Item 1 is not selected.
+- Item 2 is not selected.
+- Item 3 is selected.
+- Item 4 is selected.</p>
+<h3 id="why">Why?</h3>
+<p>The browser first identifies the <code>li</code> with the <code>red</code> class.</p>
+<p>Then it selects all matching sibling <code>li</code> elements that appear after it.</p>
+<p>It does not select previous siblings.</p>
+<h2 id="44-adjacent-sibling-selector">4.4 Adjacent Sibling Selector (<code>+</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">li.red + li {
+    background-color: red;
+}
+</code></pre>
+<ul>
+<li>Selects the immediate next sibling of the specified element.</li>
+<li>Uses the plus (<code>+</code>) symbol.</li>
+<li>Only the next matching element is selected.</li>
+<li>Both elements must share the same parent.</li>
+</ul>
+<p><strong>HTML:</strong></p>
+<pre><code class="language-html">&lt;ul&gt;
+    &lt;li&gt;Item 1&lt;/li&gt;
+    &lt;li class=&quot;red&quot;&gt;Item 2&lt;/li&gt;
+    &lt;li&gt;Item 3&lt;/li&gt;
+    &lt;li&gt;Item 4&lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+<p><strong>CSS:</strong></p>
+<pre><code class="language-css">li.red + li {
+    color: red;
+}
+</code></pre>
+<p>Only Item 3 is selected because it is the immediate next sibling of Item 2.</p>
+<p>Item 4 is not selected.</p>
+<h3 id="general-sibling-vs-adjacent-sibling">General Sibling vs Adjacent Sibling</h3>
+<table>
+<thead>
+<tr>
+<th>General Sibling (<code>~</code>)</th>
+<th>Adjacent Sibling (<code>+</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Selects all matching following siblings</td>
+<td>Selects only the immediate next matching sibling</td>
+</tr>
+<tr>
+<td>Can select multiple elements</td>
+<td>Selects at most one element</td>
+</tr>
+<tr>
+<td><code>li.red ~ li</code></td>
+<td><code>li.red + li</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Important note from the video:</strong> A sibling is an element that shares the same parent with another element. Elements at different nesting levels are not siblings.</p>
+<hr>
+<h1 id="5-pseudo-classes">5. Pseudo-Classes</h1>
+<h2 id="what-is-a-pseudo-class">What is a Pseudo-Class?</h2>
+<p>A pseudo-class is used to select an element based on a particular state or condition.</p>
+<p>For example:
+- When the user hovers over an element.
+- When an input field is focused.
+- When a checkbox is checked.
+- When an element is the first or last child.</p>
+<p>Pseudo-classes use a single colon (<code>:</code>).</p>
+<p>There are two major groups covered here:</p>
+<ol>
+<li>State-based pseudo-classes.</li>
+<li>Position-based pseudo-classes.</li>
+</ol>
+<h1 id="51-state-based-pseudo-classes">5.1 State-Based Pseudo-Classes</h1>
+<h2 id="511-hover-hover">5.1.1 Hover (<code>:hover</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">button:hover {
+    background-color: red;
+}
+</code></pre>
+<ul>
+<li>Selects elements that are being hovered over by the mouse.</li>
+<li>The style is applied when the user moves the mouse pointer over the element.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code class="language-html">&lt;button&gt;Submit&lt;/button&gt;
+</code></pre>
+<pre><code class="language-css">button {
+    background-color: lightgray;
+}
+
+button:hover {
+    background-color: red;
+}
+</code></pre>
+<p>When the user moves the mouse over the button, its background changes to red.</p>
+<p>When the mouse moves away, the hover state ends.</p>
+<h2 id="512-focus-focus">5.1.2 Focus (<code>:focus</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">input:focus {
+    background-color: yellow;
+}
+</code></pre>
+<ul>
+<li>Selects elements that currently have focus.</li>
+<li>Focus is commonly obtained by clicking an input field or navigating to it using the Tab key.</li>
+<li>It is useful for highlighting the element the user is currently interacting with.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code class="language-html">&lt;input type=&quot;text&quot; placeholder=&quot;Enter your name&quot;&gt;
+</code></pre>
+<pre><code class="language-css">input:focus {
+    background-color: lightyellow;
+    border: 2px solid green;
+}
+</code></pre>
+<p>When the user clicks inside the input field, it receives focus and the styles are applied.</p>
+<p>When focus moves elsewhere, those focus styles no longer apply.</p>
+<h2 id="513-required-required">5.1.3 Required (<code>:required</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">input:required {
+    border: 2px solid red;
+}
+</code></pre>
+<ul>
+<li>Selects input elements that have the <code>required</code> attribute.</li>
+<li>Useful for visually identifying mandatory form fields.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code class="language-html">&lt;input type=&quot;text&quot; required&gt;
+&lt;input type=&quot;email&quot;&gt;
+</code></pre>
+<pre><code class="language-css">input:required {
+    border: 2px solid red;
+}
+</code></pre>
+<p>Only the first input is selected because it has the required attribute.</p>
+<h2 id="514-checked-checked">5.1.4 Checked (<code>:checked</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">input:checked {
+    outline: 2px solid green;
+}
+</code></pre>
+<ul>
+<li>Selects checkboxes and radio buttons that are currently checked.</li>
+<li>The selector responds to the checked state.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code class="language-html">&lt;input type=&quot;checkbox&quot; id=&quot;agree&quot;&gt;
+&lt;label for=&quot;agree&quot;&gt;I agree&lt;/label&gt;
+</code></pre>
+<pre><code class="language-css">input:checked {
+    outline: 2px solid green;
+}
+</code></pre>
+<p>When the user checks the checkbox, the selector matches it.</p>
+<p>When the user unchecks it, the selector no longer matches.</p>
+<h2 id="515-disabled-disabled">5.1.5 Disabled (<code>:disabled</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">input:disabled {
+    background-color: lightgray;
+}
+</code></pre>
+<ul>
+<li>Selects form elements that are disabled.</li>
+<li>Usually used to indicate that a form field or button cannot currently be interacted with.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code class="language-html">&lt;input type=&quot;text&quot; disabled&gt;
+&lt;button disabled&gt;Submit&lt;/button&gt;
+</code></pre>
+<pre><code class="language-css">:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+</code></pre>
+<p>Both disabled elements receive the specified styles.</p>
+<h3 id="state-based-pseudo-class-summary">State-Based Pseudo-Class Summary</h3>
+<table>
+<thead>
+<tr>
+<th>Pseudo-Class</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>:hover</code></td>
+<td>Element is hovered over</td>
+</tr>
+<tr>
+<td><code>:focus</code></td>
+<td>Element currently has focus</td>
+</tr>
+<tr>
+<td><code>:required</code></td>
+<td>Input has the required attribute</td>
+</tr>
+<tr>
+<td><code>:checked</code></td>
+<td>Checkbox or radio is checked</td>
+</tr>
+<tr>
+<td><code>:disabled</code></td>
+<td>Form element is disabled</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="52-position-based-pseudo-classes">5.2 Position-Based Pseudo-Classes</h1>
+<p>These pseudo-classes select elements based on their position among their siblings.</p>
+<p>For these examples, consider:</p>
+<pre><code class="language-html">&lt;div&gt;
+    &lt;span&gt;One&lt;/span&gt;
+    &lt;span&gt;Two&lt;/span&gt;
+    &lt;span&gt;Three&lt;/span&gt;
+    &lt;span&gt;Four&lt;/span&gt;
+&lt;/div&gt;
+</code></pre>
+<h2 id="521-first-child-first-child">5.2.1 First Child (<code>:first-child</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">span:first-child {
+    color: red;
+}
+</code></pre>
+<ul>
+<li>Selects an element that is the first child inside its parent.</li>
+<li>The element must be the first child, not merely the first element matching the selector.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code class="language-html">&lt;div&gt;
+    &lt;span&gt;First&lt;/span&gt;
+    &lt;span&gt;Second&lt;/span&gt;
+&lt;/div&gt;
+</code></pre>
+<p>The first span is selected.</p>
+<h3 id="important-point-from-the-video">Important point from the video</h3>
+<p>Consider:</p>
+<pre><code class="language-html">&lt;ul&gt;
+    &lt;li&gt;Item 1&lt;/li&gt;
+    &lt;li class=&quot;red&quot;&gt;Item 2&lt;/li&gt;
+    &lt;li&gt;Item 3&lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+<pre><code class="language-css">li.red:first-child {
+    color: red;
+}
+</code></pre>
+<p>Nothing is selected because the first child is Item 1, not Item 2.</p>
+<p><code>:first-child</code> does not mean the first element matching the entire selector. It checks whether the element is actually the first child.</p>
+<h2 id="522-last-child-last-child">5.2.2 Last Child (<code>:last-child</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">span:last-child {
+    color: red;
+}
+</code></pre>
+<ul>
+<li>Selects an element that is the last child inside its parent.</li>
+<li>The element must be the final child.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code class="language-html">&lt;ul&gt;
+    &lt;li&gt;Item 1&lt;/li&gt;
+    &lt;li&gt;Item 2&lt;/li&gt;
+    &lt;li&gt;Item 3&lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+<pre><code class="language-css">li:last-child {
+    color: red;
+}
+</code></pre>
+<p>Only Item 3 is selected.</p>
+<h2 id="523-nth-child-nth-child">5.2.3 Nth Child (<code>:nth-child()</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">li:nth-child(2) {
+    color: red;
+}
+</code></pre>
+<ul>
+<li>Selects an element based on its position among all siblings.</li>
+<li>We pass a number or a formula inside the parentheses.</li>
+<li>Counting starts from the first child.</li>
+</ul>
+<p><strong>Example 1: Select the second child</strong></p>
+<pre><code class="language-css">li:nth-child(2) {
+    color: red;
+}
+</code></pre>
+<p><strong>Example 2: Select every second child</strong></p>
+<pre><code class="language-css">li:nth-child(2n) {
+    background-color: lightgray;
+}
+</code></pre>
+<p>This selects the even-numbered children:</p>
+<ul>
+<li>2</li>
+<li>4</li>
+<li>6</li>
+<li>8</li>
+</ul>
+<p><strong>Example 3: Select every third child</strong></p>
+<pre><code class="language-css">li:nth-child(3n) {
+    color: blue;
+}
+</code></pre>
+<p>This selects:</p>
+<ul>
+<li>3</li>
+<li>6</li>
+<li>9</li>
+<li>12</li>
+</ul>
+<h3 id="understanding-the-n-formula">Understanding the <code>n</code> formula</h3>
+<p>The <code>n</code> represents a sequence of non-negative integers.</p>
+<table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Selected positions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2n</code></td>
+<td>2, 4, 6, 8...</td>
+</tr>
+<tr>
+<td><code>2n + 1</code></td>
+<td>1, 3, 5, 7...</td>
+</tr>
+<tr>
+<td><code>3n</code></td>
+<td>3, 6, 9, 12...</td>
+</tr>
+<tr>
+<td><code>3n + 1</code></td>
+<td>1, 4, 7, 10...</td>
+</tr>
+<tr>
+<td><code>n</code></td>
+<td>All positions</td>
+</tr>
+<tr>
+<td><code>-n + 3</code></td>
+<td>First three positions</td>
+</tr>
+</tbody>
+</table>
+<p>For example:</p>
+<pre><code class="language-css">li:nth-child(2n + 1) {
+    background-color: yellow;
+}
+</code></pre>
+<p>This selects every odd-numbered child.</p>
+<h2 id="524-nth-last-child-nth-last-child">5.2.4 Nth Last Child (<code>:nth-last-child()</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">li:nth-last-child(2) {
+    color: red;
+}
+</code></pre>
+<ul>
+<li>Selects an element based on its position when counting from the end.</li>
+<li>Similar to <code>:nth-child()</code>, but counting starts from the last child.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code class="language-html">&lt;ul&gt;
+    &lt;li&gt;One&lt;/li&gt;
+    &lt;li&gt;Two&lt;/li&gt;
+    &lt;li&gt;Three&lt;/li&gt;
+    &lt;li&gt;Four&lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+<pre><code class="language-css">li:nth-last-child(2) {
+    color: red;
+}
+</code></pre>
+<p>The third item is selected because it is the second child when counting from the end.</p>
+<h2 id="525-only-child-only-child">5.2.5 Only Child (<code>:only-child</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">span:only-child {
+    color: red;
+}
+</code></pre>
+<ul>
+<li>Selects an element that is the only child of its parent.</li>
+<li>The parent must have exactly one child element.</li>
+<li>If there are other child elements, it will not match.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code class="language-html">&lt;div&gt;
+    &lt;span&gt;Only Child&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div&gt;
+    &lt;span&gt;First&lt;/span&gt;
+    &lt;span&gt;Second&lt;/span&gt;
+&lt;/div&gt;
+</code></pre>
+<p>Only the span in the first div is selected.</p>
+<hr>
+<h1 id="53-type-based-position-selectors">5.3 Type-Based Position Selectors</h1>
+<p>The previous selectors count all element siblings.</p>
+<p>But sometimes we want to select an element based on its position among elements of the same type.</p>
+<p>This is where <code>of-type</code> selectors become useful.</p>
+<p>Consider:</p>
+<pre><code class="language-html">&lt;div&gt;
+    &lt;b&gt;Bold One&lt;/b&gt;
+    &lt;span&gt;Span One&lt;/span&gt;
+    &lt;span&gt;Span Two&lt;/span&gt;
+    &lt;b&gt;Bold Two&lt;/b&gt;
+&lt;/div&gt;
+</code></pre>
+<h2 id="531-first-of-type-first-of-type">5.3.1 First Of Type (<code>:first-of-type</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">span:first-of-type {
+    color: red;
+}
+</code></pre>
+<ul>
+<li>Selects the first element of a particular type inside its parent.</li>
+<li>Other element types do not affect its position.</li>
+</ul>
+<p>In the example above, the first span is selected.</p>
+<h2 id="532-last-of-type-last-of-type">5.3.2 Last Of Type (<code>:last-of-type</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">span:last-of-type {
+    color: red;
+}
+</code></pre>
+<ul>
+<li>Selects the last element of its type inside the parent.</li>
+<li>Other element types do not affect the selection.</li>
+</ul>
+<p>The second span is selected.</p>
+<h2 id="533-nth-of-type-nth-of-type">5.3.3 Nth Of Type (<code>:nth-of-type()</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">span:nth-of-type(2) {
+    color: red;
+}
+</code></pre>
+<ul>
+<li>Selects an element based on its position among siblings of the same type.</li>
+<li>Counting starts from the first element of that type.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code class="language-html">&lt;div&gt;
+    &lt;b&gt;Bold&lt;/b&gt;
+    &lt;span&gt;First Span&lt;/span&gt;
+    &lt;span&gt;Second Span&lt;/span&gt;
+    &lt;b&gt;Another Bold&lt;/b&gt;
+&lt;/div&gt;
+</code></pre>
+<p>The second span is selected.</p>
+<p><strong>Another example:</strong></p>
+<pre><code class="language-css">span:nth-of-type(2n) {
+    color: blue;
+}
+</code></pre>
+<p>Selects every second span inside the parent.</p>
+<h2 id="534-nth-last-of-type-nth-last-of-type">5.3.4 Nth Last Of Type (<code>:nth-last-of-type()</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">span:nth-last-of-type(2) {
+    color: red;
+}
+</code></pre>
+<ul>
+<li>Selects an element based on its position among elements of the same type.</li>
+<li>Counting starts from the end.</li>
+</ul>
+<p>For example, if there are four spans, this selects the third span from the beginning.</p>
+<h2 id="535-only-of-type-only-of-type">5.3.5 Only Of Type (<code>:only-of-type</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">span:only-of-type {
+    color: red;
+}
+</code></pre>
+<ul>
+<li>Selects an element if it is the only element of that particular type inside its parent.</li>
+<li>Other element types may still exist inside the parent.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code class="language-html">&lt;div&gt;
+    &lt;b&gt;Bold Text&lt;/b&gt;
+    &lt;span&gt;Only Span&lt;/span&gt;
+&lt;/div&gt;
+</code></pre>
+<p>The span is selected because it is the only span in the div.</p>
+<h3 id="only-child-vs-only-of-type">Only Child vs Only Of Type</h3>
+<p>This is an important distinction.</p>
+<table>
+<thead>
+<tr>
+<th><code>:only-child</code></th>
+<th><code>:only-of-type</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Must be the only child element</td>
+<td>Must be the only element of its type</td>
+</tr>
+<tr>
+<td>No other element children allowed</td>
+<td>Other types of elements are allowed</td>
+</tr>
+<tr>
+<td>Checks all sibling elements</td>
+<td>Checks siblings of the same type</td>
+</tr>
+</tbody>
+</table>
+<p>For example:</p>
+<pre><code class="language-html">&lt;div&gt;
+    &lt;b&gt;Bold&lt;/b&gt;
+    &lt;span&gt;Span&lt;/span&gt;
+&lt;/div&gt;
+</code></pre>
+<p>Here:
+- <code>span:only-child</code> does not match.
+- <code>span:only-of-type</code> matches.</p>
+<h2 id="536-not-selector-not">5.3.6 Not Selector (<code>:not()</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">li:not(.green) {
+    color: red;
+}
+</code></pre>
+<ul>
+<li>Selects elements that do not match the selector passed inside <code>:not()</code>.</li>
+<li>It is used to exclude elements from a selection.</li>
+<li>You can pass another selector inside its parentheses.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code class="language-html">&lt;ul&gt;
+    &lt;li&gt;Item 1&lt;/li&gt;
+    &lt;li&gt;Item 2&lt;/li&gt;
+    &lt;li&gt;Item 3&lt;/li&gt;
+    &lt;li class=&quot;green&quot;&gt;Item 4&lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+<pre><code class="language-css">li:not(.green) {
+    color: red;
+}
+</code></pre>
+<p>Items 1, 2 and 3 are selected.</p>
+<p>Item 4 is excluded because it has the <code>green</code> class.</p>
+<p><strong>Remember:</strong> <code>:not()</code> means select everything matching the outer selector except the elements that match the condition inside it.</p>
+<hr>
+<h1 id="6-pseudo-elements">6. Pseudo-Elements</h1>
+<h2 id="what-are-pseudo-elements">What are Pseudo-Elements?</h2>
+<p>Pseudo-elements allow us to style or create specific parts of an element without adding another actual HTML element.</p>
+<p>They are represented using two colons (<code>::</code>).</p>
+<p>The video focuses on two important pseudo-elements:</p>
+<ol>
+<li><code>::before</code></li>
+<li><code>::after</code></li>
+</ol>
+<h2 id="61-before-before">6.1 Before (<code>::before</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">div::before {
+    content: &quot;Before&quot;;
+}
+</code></pre>
+<ul>
+<li>Creates a generated, empty inline element directly before the content of the selected element.</li>
+<li>The <code>content</code> property specifies what should be inserted.</li>
+<li>It can be used to add decorative content without modifying the HTML.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code class="language-html">&lt;div class=&quot;box&quot;&gt;
+    Main Content
+&lt;/div&gt;
+</code></pre>
+<pre><code class="language-css">.box::before {
+    content: &quot;Before &quot;;
+    color: red;
+}
+</code></pre>
+<p><strong>Visual result:</strong></p>
+<pre><code class="language-text">Before Main Content
+</code></pre>
+<h2 id="62-after-after">6.2 After (<code>::after</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">div::after {
+    content: &quot;After&quot;;
+}
+</code></pre>
+<ul>
+<li>Creates a generated, empty inline element directly after the content of the selected element.</li>
+<li>The <code>content</code> property specifies what should be inserted.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code class="language-html">&lt;div class=&quot;box&quot;&gt;
+    Main Content
+&lt;/div&gt;
+</code></pre>
+<pre><code class="language-css">.box::after {
+    content: &quot; After&quot;;
+    color: green;
+}
+</code></pre>
+<p><strong>Visual result:</strong></p>
+<pre><code class="language-text">Main Content After
+</code></pre>
+<h3 id="practical-example-decorative-labels">Practical Example: Decorative Labels</h3>
+<pre><code class="language-html">&lt;p class=&quot;important&quot;&gt;Complete your assignment&lt;/p&gt;
+</code></pre>
+<pre><code class="language-css">.important::before {
+    content: &quot;Important: &quot;;
+    color: red;
+    font-weight: bold;
+}
+</code></pre>
+<p>Result:</p>
+<p><strong>Important:</strong> Complete your assignment</p>
+<h3 id="before-vs-after">Before vs After</h3>
+<table>
+<thead>
+<tr>
+<th><code>::before</code></th>
+<th><code>::after</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inserts generated content before the element's content</td>
+<td>Inserts generated content after the element's content</td>
+</tr>
+<tr>
+<td>Uses two colons</td>
+<td>Uses two colons</td>
+</tr>
+<tr>
+<td>Commonly used for decoration</td>
+<td>Commonly used for decoration</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Important:</strong> The <code>content</code> property is required to generate content with these pseudo-elements. They do not create ordinary DOM elements in the HTML source.</p>
+<hr>
+<h1 id="7-attribute-selectors">7. Attribute Selectors</h1>
+<p>Attribute selectors allow us to select HTML elements based on their attributes and attribute values.</p>
+<p>They use square brackets (<code>[]</code>).</p>
+<p>For example, we can select:
+- Elements having a particular attribute.
+- Elements with an exact attribute value.
+- Elements whose attribute values begin with a particular value.
+- Elements whose attribute values end with a particular value.
+- Elements whose attribute values contain a particular substring.</p>
+<p>Consider:</p>
+<pre><code class="language-html">&lt;input type=&quot;text&quot; data-value=&quot;123&quot;&gt;
+&lt;input type=&quot;text&quot; data-value=&quot;456&quot;&gt;
+&lt;input type=&quot;text&quot; data-value=&quot;12345&quot;&gt;
+</code></pre>
+<h2 id="71-has-attribute-a">7.1 Has Attribute (<code>[a]</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">[data-value] {
+    border: 2px solid red;
+}
+</code></pre>
+<ul>
+<li>Selects elements that have the specified attribute.</li>
+<li>The value of the attribute does not matter.</li>
+<li>Only the presence of the attribute is checked.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code class="language-html">&lt;input data-value=&quot;123&quot;&gt;
+&lt;input data-value=&quot;456&quot;&gt;
+&lt;input&gt;
+</code></pre>
+<pre><code class="language-css">input[data-value] {
+    background-color: yellow;
+}
+</code></pre>
+<p>The first two inputs are selected because they have the <code>data-value</code> attribute.</p>
+<h2 id="72-exact-attribute-avalue">7.2 Exact Attribute (<code>[a="value"]</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">[data-value=&quot;123&quot;] {
+    color: red;
+}
+</code></pre>
+<ul>
+<li>Selects elements whose specified attribute has exactly the given value.</li>
+<li>Both the attribute name and its value must match.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code class="language-html">&lt;div data-value=&quot;123&quot;&gt;First&lt;/div&gt;
+&lt;div data-value=&quot;456&quot;&gt;Second&lt;/div&gt;
+</code></pre>
+<pre><code class="language-css">[data-value=&quot;123&quot;] {
+    background-color: yellow;
+}
+</code></pre>
+<p>Only the first div is selected.</p>
+<h2 id="73-begins-with-attribute-avalue">7.3 Begins With Attribute (<code>[a^="value"]</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">[data-value^=&quot;12&quot;] {
+    color: red;
+}
+</code></pre>
+<ul>
+<li>Selects elements whose attribute value starts with the specified text.</li>
+<li>Uses the caret symbol (<code>^</code>) followed by <code>=</code>.</li>
+<li>The specified text must appear at the beginning of the value.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code class="language-html">&lt;div data-value=&quot;123&quot;&gt;One&lt;/div&gt;
+&lt;div data-value=&quot;124&quot;&gt;Two&lt;/div&gt;
+&lt;div data-value=&quot;213&quot;&gt;Three&lt;/div&gt;
+</code></pre>
+<pre><code class="language-css">[data-value^=&quot;12&quot;] {
+    color: red;
+}
+</code></pre>
+<p>The first and second divs are selected.</p>
+<h2 id="74-ends-with-attribute-avalue">7.4 Ends With Attribute (<code>[a$="value"]</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">[data-value$=&quot;23&quot;] {
+    color: red;
+}
+</code></pre>
+<ul>
+<li>Selects elements whose attribute value ends with the specified text.</li>
+<li>Uses the dollar sign (<code>$</code>) followed by <code>=</code>.</li>
+<li>The specified text must appear at the end of the value.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code class="language-html">&lt;div data-value=&quot;123&quot;&gt;One&lt;/div&gt;
+&lt;div data-value=&quot;223&quot;&gt;Two&lt;/div&gt;
+&lt;div data-value=&quot;321&quot;&gt;Three&lt;/div&gt;
+</code></pre>
+<pre><code class="language-css">[data-value$=&quot;23&quot;] {
+    color: red;
+}
+</code></pre>
+<p>The first and second divs are selected.</p>
+<h2 id="75-substring-attribute-avalue">7.5 Substring Attribute (<code>[a*="value"]</code>)</h2>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-css">[data-value*=&quot;23&quot;] {
+    color: red;
+}
+</code></pre>
+<ul>
+<li>Selects elements whose attribute value contains the specified text anywhere.</li>
+<li>Uses the asterisk (<code>*</code>) followed by <code>=</code>.</li>
+<li>The matching text can appear at the beginning, middle or end.</li>
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code class="language-html">&lt;div data-value=&quot;123&quot;&gt;One&lt;/div&gt;
+&lt;div data-value=&quot;4235&quot;&gt;Two&lt;/div&gt;
+&lt;div data-value=&quot;456&quot;&gt;Three&lt;/div&gt;
+</code></pre>
+<pre><code class="language-css">[data-value*=&quot;23&quot;] {
+    color: red;
+}
+</code></pre>
+<p>The first and second divs are selected.</p>
+<h3 id="attribute-selector-summary">Attribute Selector Summary</h3>
+<table>
+<thead>
+<tr>
+<th>Selector</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[a]</code></td>
+<td>Attribute exists</td>
+<td><code>[required]</code></td>
+</tr>
+<tr>
+<td><code>[a="1"]</code></td>
+<td>Exact value</td>
+<td><code>[type="text"]</code></td>
+</tr>
+<tr>
+<td><code>[a^="1"]</code></td>
+<td>Begins with</td>
+<td><code>[href^="https"]</code></td>
+</tr>
+<tr>
+<td><code>[a$="1"]</code></td>
+<td>Ends with</td>
+<td><code>[href$=".pdf"]</code></td>
+</tr>
+<tr>
+<td><code>[a*="1"]</code></td>
+<td>Contains anywhere</td>
+<td><code>[class*="box"]</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="easy-way-to-remember">Easy Way to Remember</h3>
+<ul>
+<li><code>[]</code> → Check whether an attribute exists.</li>
+<li><code>=</code> → Exact match.</li>
+<li><code>^=</code> → Starts with.</li>
+<li><code>$=</code> → Ends with.</li>
+<li><code>*=</code> → Contains anywhere.</li>
+</ul>
+<hr>
+<h1 id="8-complete-css-selectors-reference-table">8. Complete CSS Selectors Reference Table</h1>
+<h2 id="basic-selectors">Basic Selectors</h2>
+<table>
+<thead>
+<tr>
+<th>Selector</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>*</code></td>
+<td>Select all elements</td>
+</tr>
+<tr>
+<td><code>div</code></td>
+<td>Select all div elements</td>
+</tr>
+<tr>
+<td><code>.box</code></td>
+<td>Select elements with class box</td>
+</tr>
+<tr>
+<td><code>#header</code></td>
+<td>Select element with ID header</td>
+</tr>
+</tbody>
+</table>
+<h2 id="combination-selectors">Combination Selectors</h2>
+<table>
+<thead>
+<tr>
+<th>Selector</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>div.box</code></td>
+<td>Div elements having class box</td>
+</tr>
+<tr>
+<td><code>div, p</code></td>
+<td>All div and paragraph elements</td>
+</tr>
+<tr>
+<td><code>div p</code></td>
+<td>Paragraphs inside div elements</td>
+</tr>
+<tr>
+<td><code>div &gt; p</code></td>
+<td>Direct child paragraphs of div</td>
+</tr>
+<tr>
+<td><code>div ~ p</code></td>
+<td>Following sibling paragraphs of div</td>
+</tr>
+<tr>
+<td><code>div + p</code></td>
+<td>Immediate next sibling paragraph</td>
+</tr>
+</tbody>
+</table>
+<h2 id="state-based-pseudo-classes">State-Based Pseudo-Classes</h2>
+<table>
+<thead>
+<tr>
+<th>Selector</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>button:hover</code></td>
+<td>Button being hovered</td>
+</tr>
+<tr>
+<td><code>input:focus</code></td>
+<td>Input currently focused</td>
+</tr>
+<tr>
+<td><code>input:required</code></td>
+<td>Required inputs</td>
+</tr>
+<tr>
+<td><code>input:checked</code></td>
+<td>Checked inputs</td>
+</tr>
+<tr>
+<td><code>input:disabled</code></td>
+<td>Disabled inputs</td>
+</tr>
+</tbody>
+</table>
+<h2 id="position-based-pseudo-classes">Position-Based Pseudo-Classes</h2>
+<table>
+<thead>
+<tr>
+<th>Selector</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a:first-child</code></td>
+<td>First child anchor</td>
+</tr>
+<tr>
+<td><code>a:last-child</code></td>
+<td>Last child anchor</td>
+</tr>
+<tr>
+<td><code>a:nth-child(2)</code></td>
+<td>Second child anchor</td>
+</tr>
+<tr>
+<td><code>a:nth-last-child(2)</code></td>
+<td>Second child anchor from the end</td>
+</tr>
+<tr>
+<td><code>a:only-child</code></td>
+<td>Anchor that is the only child</td>
+</tr>
+<tr>
+<td><code>a:first-of-type</code></td>
+<td>First anchor of its type</td>
+</tr>
+<tr>
+<td><code>a:last-of-type</code></td>
+<td>Last anchor of its type</td>
+</tr>
+<tr>
+<td><code>a:nth-of-type(2)</code></td>
+<td>Second anchor of its type</td>
+</tr>
+<tr>
+<td><code>a:nth-last-of-type(2)</code></td>
+<td>Second anchor of its type from the end</td>
+</tr>
+<tr>
+<td><code>a:only-of-type</code></td>
+<td>Only anchor of its type</td>
+</tr>
+<tr>
+<td><code>a:not(.red)</code></td>
+<td>Anchors without class red</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pseudo-elements">Pseudo-Elements</h2>
+<table>
+<thead>
+<tr>
+<th>Selector</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>div::before</code></td>
+<td>Generated content before div content</td>
+</tr>
+<tr>
+<td><code>div::after</code></td>
+<td>Generated content after div content</td>
+</tr>
+</tbody>
+</table>
+<h2 id="attribute-selectors">Attribute Selectors</h2>
+<table>
+<thead>
+<tr>
+<th>Selector</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[required]</code></td>
+<td>Has required attribute</td>
+</tr>
+<tr>
+<td><code>[type="text"]</code></td>
+<td>Exact attribute value</td>
+</tr>
+<tr>
+<td><code>[href^="https"]</code></td>
+<td>Attribute begins with https</td>
+</tr>
+<tr>
+<td><code>[href$=".pdf"]</code></td>
+<td>Attribute ends with .pdf</td>
+</tr>
+<tr>
+<td><code>[class*="box"]</code></td>
+<td>Attribute contains box</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="9-important-differences-to-remember">9. Important Differences to Remember</h1>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>First selector</th>
+<th>Second selector</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Descendant vs Child</td>
+<td><code>div p</code> – any nesting level</td>
+<td><code>div &gt; p</code> – direct child only</td>
+</tr>
+<tr>
+<td>General vs Adjacent sibling</td>
+<td><code>div ~ p</code> – all following matching siblings</td>
+<td><code>div + p</code> – immediate next matching sibling</td>
+</tr>
+<tr>
+<td>AND vs OR</td>
+<td><code>div.box</code> – both conditions</td>
+<td><code>div, .box</code> – either condition</td>
+</tr>
+<tr>
+<td>Child vs Type</td>
+<td><code>span:nth-child(2)</code> – second child overall</td>
+<td><code>span:nth-of-type(2)</code> – second span</td>
+</tr>
+<tr>
+<td>Only child vs Only type</td>
+<td><code>span:only-child</code> – only child overall</td>
+<td><code>span:only-of-type</code> – only span</td>
+</tr>
+<tr>
+<td>Before vs After</td>
+<td><code>::before</code> – before content</td>
+<td><code>::after</code> – after content</td>
+</tr>
+<tr>
+<td>Begins vs Ends</td>
+<td><code>^=</code> – beginning</td>
+<td><code>$=</code> – ending</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="10-practical-examples">10. Practical Examples</h1>
+<h2 id="example-1-style-every-second-list-item">Example 1: Style Every Second List Item</h2>
+<pre><code class="language-html">&lt;ul&gt;
+    &lt;li&gt;HTML&lt;/li&gt;
+    &lt;li&gt;CSS&lt;/li&gt;
+    &lt;li&gt;JavaScript&lt;/li&gt;
+    &lt;li&gt;Python&lt;/li&gt;
+    &lt;li&gt;Flask&lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+<pre><code class="language-css">li:nth-child(2n) {
+    background-color: lightgray;
+}
+</code></pre>
+<p>The second and fourth list items are selected.</p>
+<h2 id="example-2-style-all-buttons-when-hovered">Example 2: Style All Buttons When Hovered</h2>
+<pre><code class="language-css">button:hover {
+    background-color: green;
+    color: white;
+}
+</code></pre>
+<p>Every button receives the styles when hovered over.</p>
+<h2 id="example-3-select-inputs-without-required-attribute">Example 3: Select Inputs Without Required Attribute</h2>
+<pre><code class="language-css">input:not(:required) {
+    border: 1px solid gray;
+}
+</code></pre>
+<p>Selects inputs that do not have the required attribute.</p>
+<h2 id="example-4-style-links-that-open-https-urls">Example 4: Style Links That Open HTTPS URLs</h2>
+<pre><code class="language-css">a[href^=&quot;https&quot;] {
+    color: green;
+}
+</code></pre>
+<p>Selects anchor elements whose href values begin with <code>https</code>.</p>
+<h2 id="example-5-select-the-immediate-paragraph-after-a-heading">Example 5: Select the Immediate Paragraph After a Heading</h2>
+<pre><code class="language-html">&lt;h2&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;This paragraph is immediately after the heading.&lt;/p&gt;
+&lt;p&gt;This paragraph is not immediately after the heading.&lt;/p&gt;
+</code></pre>
+<pre><code class="language-css">h2 + p {
+    color: red;
+}
+</code></pre>
+<p>Only the first paragraph is selected.</p>
+<h2 id="example-6-add-content-before-and-after-a-heading">Example 6: Add Content Before and After a Heading</h2>
+<pre><code class="language-html">&lt;h2 class=&quot;title&quot;&gt;CSS Selectors&lt;/h2&gt;
+</code></pre>
+<pre><code class="language-css">.title::before {
+    content: &quot;★ &quot;;
+    color: orange;
+}
+
+.title::after {
+    content: &quot; ★&quot;;
+    color: orange;
+}
+</code></pre>
+<p>The stars are generated using pseudo-elements without adding them to the HTML.</p>
+<hr>
+<h1 id="11-final-revision-selector-symbols">11. Final Revision – Selector Symbols</h1>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>*</code></td>
+<td>Universal selector</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>Class selector</td>
+</tr>
+<tr>
+<td><code>#</code></td>
+<td>ID selector</td>
+</tr>
+<tr>
+<td><code>,</code></td>
+<td>OR / selector list</td>
+</tr>
+<tr>
+<td>No space</td>
+<td>Combine selectors (AND)</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Descendant</td>
+</tr>
+<tr>
+<td><code>&gt;</code></td>
+<td>Direct child</td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>General sibling</td>
+</tr>
+<tr>
+<td><code>+</code></td>
+<td>Adjacent sibling</td>
+</tr>
+<tr>
+<td><code>:</code></td>
+<td>Pseudo-class</td>
+</tr>
+<tr>
+<td><code>::</code></td>
+<td>Pseudo-element</td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td>Attribute selector</td>
+</tr>
+<tr>
+<td><code>=</code></td>
+<td>Exact attribute value</td>
+</tr>
+<tr>
+<td><code>^=</code></td>
+<td>Attribute starts with</td>
+</tr>
+<tr>
+<td><code>$=</code></td>
+<td>Attribute ends with</td>
+</tr>
+<tr>
+<td><code>*=</code></td>
+<td>Attribute contains</td>
+</tr>
+</tbody>
+</table>
+<h2 id="final-takeaways">Final Takeaways</h2>
+<ol>
+<li>Classes are generally the most flexible selectors for reusable styling.</li>
+<li>Descendant selectors can select elements at any nesting level.</li>
+<li>Direct child selectors select only immediate children.</li>
+<li>General sibling selectors select all matching following siblings.</li>
+<li>Adjacent sibling selectors select only the immediate next matching sibling.</li>
+<li>Pseudo-classes select elements based on their state or position.</li>
+<li>Pseudo-elements allow us to generate and style content around an element's actual content.</li>
+<li>Attribute selectors help us target elements based on their attributes and values.</li>
+<li><code>:nth-child()</code> counts all element siblings, whereas <code>:nth-of-type()</code> counts siblings of the same type.</li>
+<li>Use the cheat sheet as a reference rather than trying to memorize every selector.</li>
+</ol>
+<p><strong>The main objective of CSS selectors is to target the exact HTML elements we want to style, without unnecessarily affecting other elements.</strong></p></article>
+      <footer class="page-footer"><span>© MAD Learning Hub</span><a href="../../index.html">Back to home ↑</a></footer>
+    </main>
+  </div>
+</body>
+</html>

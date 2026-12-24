@@ -138,5 +138,36 @@ window.MAD1_QUIZ_BANKS["sql"] = {
     "c"
   ],
   "explanation": "Option c fetches Customer with id=1 and traverses its requests relationship to collect each related Service ([r.service for r in customer.requests]). Option a returns all services, option b assumes a non-existent customer_id column on Service, and option d filters Request by its own primary key id=1 rather than customer_id=1."
-}]
+},
+{
+  "id": "6406531852126",
+  "type": "single",
+  "topic": "Sorting SQL results",
+  "prompt": "Which query lists all products sorted from expensive to cheap?",
+  "image": "../assets/images/questions/mad1/6406531852126-products.png",
+  "imageAlt": "Products table: Pen 10, Bag 450, Watch 800, Shoes 1300.",
+  "options": [
+    {
+      "id": "a",
+      "text": "SELECT * FROM products ORDER BY price ASC;"
+    },
+    {
+      "id": "b",
+      "text": "SELECT * FROM products ORDER BY price DESC;"
+    },
+    {
+      "id": "c",
+      "text": "SELECT price FROM products;"
+    },
+    {
+      "id": "d",
+      "text": "SELECT MAX(price) FROM products;"
+    }
+  ],
+  "answer": [
+    "b"
+  ],
+  "explanation": "ORDER BY price DESC sorts all rows by price from highest to lowest. ASC sorts in the opposite direction, and MAX returns only the maximum price."
+}
+]
 };

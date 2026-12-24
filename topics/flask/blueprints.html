@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Flask notes and examples.">
+  <title>Flask Blueprints | MAD Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script src="../../assets/js/app.js" defer></script>
+</head>
+<body>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../../index.html" aria-label="MAD Learning Hub home"><span class="brand-mark">&lt;/&gt;</span><span><strong>MAD</strong><small>Learning Hub</small></span></a>
+      <nav class="side-nav" aria-label="Flask navigation">
+        <a class="nav-link" href="../../index.html"><span class="nav-icon">⌂</span> Home</a>
+        <p class="nav-label">FLASK LEARNING PATH</p>
+        <a class="nav-link" href="index.html"><span class="nav-icon orange">▣</span> Flask overview</a>
+        <a class="nav-link active" href="blueprints.html"><span class="nav-icon purple">◈</span> Flask Blueprints</a>
+        <a class="nav-link" href="../../quizzes/index.html"><span class="nav-icon orange">✓</span> Practice questions</a>
+        <p class="nav-label">ON THIS PAGE</p>
+        <a class="section-nav-link" href="#1-what-is-a-blueprint">1. What is a Blueprint?</a>
+        <a class="section-nav-link" href="#2-create-a-small-example">2. Create a small example</a>
+        <a class="section-nav-link" href="#3-how-registration-works">3. How registration works</a>
+        <a class="section-nav-link" href="#4-templates-and-static-files">4. Templates and static files</a>
+      </nav>
+      <div class="sidebar-note"><span class="note-emoji">✦</span><strong>Keep learning!</strong><p>Small steps. Strong foundations.</p></div>
+      <div class="sidebar-footer">Made with <span>♥</span> for MAD</div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button><a class="breadcrumb" href="index.html">Flask <span>/</span> Flask Blueprints</a><div class="top-actions"><button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">☼</button></div></header>
+      <article class="lesson-content markdown-content with-section-nav"><h1 id="flask-blueprints">Flask Blueprints</h1>
+<p>A Blueprint groups related Flask routes and other resources so you can organize a growing application into modules. For example, a shop can keep product routes together and account routes in another module.</p>
+<h1 id="1-what-is-a-blueprint">1. What is a Blueprint?</h1>
+<p>Create a Blueprint with <code>Blueprint(...)</code>, add routes using <code>@blueprint.route(...)</code>, and register it with the Flask application. The Blueprint becomes part of the application when it is registered.</p>
+<h1 id="2-create-a-small-example">2. Create a small example</h1>
+<p>Use this folder structure. The empty <code>shop/__init__.py</code> makes <code>shop</code> a Python package.</p>
+<pre><code class="language-text">project/
+  app.py
+  shop/
+    __init__.py
+    routes.py
+</code></pre>
+<p>In <code>shop/routes.py</code>, create the Blueprint and define a route.</p>
+<pre><code class="language-python">from flask import Blueprint
+
+shop = Blueprint(&quot;shop&quot;, __name__)
+
+@shop.route(&quot;/products&quot;)
+def products():
+    return &quot;Product list&quot;
+</code></pre>
+<p>In <code>app.py</code>, create the application and register the Blueprint.</p>
+<pre><code class="language-python">from flask import Flask
+from shop.routes import shop
+
+app = Flask(__name__)
+app.register_blueprint(shop, url_prefix=&quot;/shop&quot;)
+
+if __name__ == &quot;__main__&quot;:
+    app.run(debug=True)
+</code></pre>
+<p>Run <code>python app.py</code> from the project folder in your local development environment. Open <code>http://127.0.0.1:5000/shop/products</code> to see <code>Product list</code>.</p>
+<h1 id="3-how-registration-works">3. How registration works</h1>
+<ul>
+<li><code>"shop"</code> is the Blueprint name and becomes the endpoint namespace.</li>
+<li><code>@shop.route("/products")</code> defines a route within the Blueprint.</li>
+<li><code>register_blueprint</code> attaches the routes to the application.</li>
+<li><code>url_prefix="/shop"</code> adds <code>/shop</code> before the route path. Without the prefix, the URL would be <code>/products</code>.</li>
+<li>Use <code>url_for("shop.products")</code> to generate the URL for the <code>products</code> endpoint inside a request context.</li>
+</ul>
+<h1 id="4-templates-and-static-files">4. Templates and static files</h1>
+<p>A Blueprint can also define <code>template_folder</code> and <code>static_folder</code> when it is created. For example, <code>Blueprint("shop", __name__, template_folder="templates")</code> lets Flask look in the Blueprint’s templates directory. A template such as <code>shop/templates/shop/products.html</code> can be rendered with <code>render_template("shop/products.html")</code> after importing <code>render_template</code> from Flask. The extra <code>shop/</code> directory helps avoid filename collisions with other templates.</p></article>
+      <footer class="page-footer"><span>© MAD Learning Hub</span><a href="../../index.html">Back to home ↑</a></footer>
+    </main>
+  </div>
+</body>
+</html>

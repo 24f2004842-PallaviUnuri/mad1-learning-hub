@@ -173,5 +173,65 @@ window.MAD1_QUIZ_BANKS["javascript"] = {
     "c"
   ],
   "explanation": "Option c uses valid DOM APIs (querySelector and addEventListener) and updates the text with innerText. Option b uses non-existent methods/properties (addEvent and msg.text). Options a and d are identical duplicates in the screenshot and use innerHTML rather than targeting text specifically."
-}]
+},
+{
+  "id": "6406532265582",
+  "type": "multiple",
+  "topic": "Changing a DOM element's background",
+  "prompt": "Which statements change the background color of the element with id=\"box\" to blue?",
+  "options": [
+    {
+      "id": "a",
+      "code": "document.getElementById('box').style.backgroundColor = 'blue';"
+    },
+    {
+      "id": "b",
+      "code": "document.getElementById('box').style.background-color = 'blue';"
+    },
+    {
+      "id": "c",
+      "code": "document.getElementById('box').css('background-color', 'blue');"
+    },
+    {
+      "id": "d",
+      "code": "document.getElementById('box').setAttribute('style', 'background-color: blue;');"
+    }
+  ],
+  "answer": [
+    "a",
+    "d"
+  ],
+  "explanation": "The style property uses camelCase in JavaScript. Setting the style attribute with CSS text also works, though it replaces existing inline styles."
+},
+{
+  "id": "6406531404651",
+  "type": "multiple",
+  "topic": "Changing input font weight",
+  "prompt": "Which functions make the input with id=\"txt1\" bold when the button is clicked?",
+  "code": "<input type=\"text\" id=\"txt1\" value=\"Welcome to IITM Online BS Degree\">\n<button onclick=\"doSomething()\">Click me!</button>",
+  "options": [
+    {
+      "id": "a",
+      "code": "function doSomething() {\n  txt1 = document.getElementById(\"txt1\");\n  txt1.style.fontWeight = \"bold\";\n}"
+    },
+    {
+      "id": "b",
+      "code": "function doSomething() {\n  document.getElementById(\"txt1\").style.fontWeight = \"bold\";\n}"
+    },
+    {
+      "id": "c",
+      "code": "function doSomething() {\n  txt1 = document.getElementById(\"txt1\");\n  txt1.style = \"bold\";\n}"
+    },
+    {
+      "id": "d",
+      "code": "function doSomething() {\n  document.getElementById(\"txt1\").style.font-weight = \"bold\";\n}"
+    }
+  ],
+  "answer": [
+    "a",
+    "b"
+  ],
+  "explanation": "JavaScript uses the camelCase fontWeight property on the element's style object."
+}
+]
 };

@@ -26,7 +26,7 @@ if (quizRoot && quizData && quizData.questions.length) {
     const alt = item.alt || `${defaultAlt} ${index + 1}`;
     return `<figure class="${className}"><img src="${escapeHTML(item.src)}" alt="${escapeHTML(alt)}" loading="lazy">${item.caption ? `<figcaption>${escapeHTML(item.caption)}</figcaption>` : ""}</figure>`;
   }).join("");
-  const gradableQuestions = quizData.questions.filter(question => question.options?.length && question.answer?.length);
+  const gradableQuestions = quizData.questions.filter(question => (question.type === "numeric" || question.options?.length) && question.answer?.length);
   const renderPreview = value => {
     const template = document.createElement("template");
     template.innerHTML = value;
@@ -78,11 +78,18 @@ if (quizRoot && quizData && quizData.questions.length) {
       <p>${escapeHTML(currentTopic.description)}</p>
       <p class="quiz-question-count">${gradableQuestions.length} ${gradableQuestions.length === 1 ? "question" : "questions"}</p>
       <div class="quiz-progress" aria-live="polite">Choose your answers, then check your work.</div>
+      <div class="quiz-check-mode" role="group" aria-label="Answer checking mode">
+        <span>Check mode</span>
+        <div class="quiz-mode-buttons">
+          <button type="button" data-mode="all" aria-pressed="true">All answers</button>
+          <button type="button" data-mode="individual" aria-pressed="false">One by one</button>
+        </div>
+      </div>
     </div>
     <form id="quizForm">
       ${quizData.questions.map((question, index) => `
         <fieldset class="quiz-question" data-question="${escapeHTML(question.id)}">
-          <legend><span class="question-number">${question.options?.length ? String(index + 1).padStart(2, "0") : "✦"}</span><span>${escapeHTML(question.topic)}</span></legend>
+          <legend><span class="question-number">${question.type === "numeric" || question.options?.length ? String(index + 1).padStart(2, "0") : "✦"}</span><span>${escapeHTML(question.topic)}</span></legend>
           <p class="question-prompt">${formatText(question.prompt)}</p>
           ${question.code ? `<div class="quiz-code-card">
             <div class="code-card-head"><span>Code example</span><button type="button" class="quiz-copy-button" aria-live="polite">Copy code</button></div>
@@ -91,6 +98,7 @@ if (quizRoot && quizData && quizData.questions.length) {
           ${question.supportingText ? `<p class="question-supporting">${formatText(question.supportingText)}</p>` : ""}
           ${question.image ? `<figure class="question-image"><img src="${escapeHTML(question.image)}" alt="${escapeHTML(question.imageAlt || "Question image")}" loading="lazy"><figcaption>Question reference image</figcaption></figure>` : ""}
           ${renderImages(question.images, "Question reference image", "question-image")}
+          ${question.type === "numeric" ? '<label class="numeric-answer">Your answer <input type="number" step="any" placeholder="Enter a number"></label>' : ""}
           ${question.options?.length ? `<p class="selection-hint">${isMultiple(question) ? "Select all that apply" : "Select one answer"}</p>` : ""}
           <div class="answer-list">
             ${(question.options || []).map(option => `
@@ -106,10 +114,11 @@ if (quizRoot && quizData && quizData.questions.length) {
               </label>
             `).join("")}
           </div>
+          ${gradableQuestions.includes(question) ? '<button type="button" class="button button-secondary check-question" hidden>Check this answer</button>' : ""}
           <div class="question-feedback" aria-live="polite" hidden></div>
         </fieldset>
       `).join("")}
-      <div class="quiz-actions"><button type="submit" class="button button-primary">Check answers <span>✓</span></button><button type="button" id="resetQuiz" class="button button-secondary">Try again</button></div>
+      <div class="quiz-actions"><button type="submit" class="button button-primary check-all">Check all answers <span>✓</span></button><button type="button" id="resetQuiz" class="button button-secondary">Try again</button></div>
       <p id="quizResult" class="quiz-result" aria-live="polite"></p>
     </form>
   `;
@@ -150,13 +159,35 @@ if (quizRoot && quizData && quizData.questions.length) {
       copyTimers.set(button, setTimeout(() => { button.textContent = "Copy code"; }, 1800));
     });
   });
-  form.addEventListener("submit", event => {
-    event.preventDefault();
-    let answered = 0;
-    let correct = 0;
-
-    gradableQuestions.forEach(question => {
+  const checkedResults = new Map();
+  const questionsById = new Map(gradableQuestions.map(question => [question.id, question]));
+  let checkMode = "all";
+  const updateProgress = () => {
+    const answered = checkedResults.size;
+    const correct = [...checkedResults.values()].filter(Boolean).length;
+    quizRoot.querySelector(".quiz-progress").textContent = answered
+      ? `${answered} of ${gradableQuestions.length} checked · ${correct} correct`
+      : checkMode === "individual" ? "Check each answer when you’re ready." : "Choose your answers, then check your work.";
+    return { answered, correct };
+  };
+  const gradeQuestion = question => {
       const fieldset = form.querySelector(`[data-question="${CSS.escape(question.id)}"]`);
+      checkedResults.delete(question.id);
+      if (question.type === "numeric") {
+        const input = fieldset.querySelector(".numeric-answer input");
+        const feedback = fieldset.querySelector(".question-feedback");
+        feedback.hidden = false;
+        if (input.value.trim() === "" || !Number.isFinite(input.valueAsNumber)) {
+          feedback.className = "question-feedback needs-answer";
+          feedback.textContent = "Enter a number to see the explanation.";
+          return;
+        }
+        const matches = question.answer.some(answer => Number(answer) === input.valueAsNumber);
+        checkedResults.set(question.id, matches);
+        feedback.className = `question-feedback ${matches ? "is-correct" : "is-wrong"}`;
+        feedback.textContent = `${matches ? "Correct." : `Not quite. Correct answer: ${question.answer.join(" or ")}.`} ${question.explanation}`;
+        return;
+      }
       const selected = [...fieldset.querySelectorAll(".answer-option input:checked")];
       const feedback = fieldset.querySelector(".question-feedback");
       const labels = [...fieldset.querySelectorAll(".answer-option")];
@@ -169,10 +200,9 @@ if (quizRoot && quizData && quizData.questions.length) {
         return;
       }
 
-      answered++;
       const selectedIds = selected.map(input => input.value);
       const isCorrect = selectedIds.length === question.answer.length && question.answer.every(id => selectedIds.includes(id));
-      if (isCorrect) correct++;
+      checkedResults.set(question.id, isCorrect);
       labels.forEach(label => {
         const input = label.querySelector("input");
         if (question.answer.includes(input.value)) label.classList.add("is-correct");
@@ -180,21 +210,62 @@ if (quizRoot && quizData && quizData.questions.length) {
       });
       feedback.className = `question-feedback ${isCorrect ? "is-correct" : "is-wrong"}`;
       feedback.textContent = `${isCorrect ? "Correct." : `Not quite. Correct answer: ${question.answer.map(id => question.options.find(option => option.id === id)?.text || `Option ${id.toUpperCase()}`).join(", ")}.`} ${question.explanation}`;
+  };
+
+  const clearQuestionFeedback = fieldset => {
+    const feedback = fieldset.querySelector(".question-feedback");
+    feedback.hidden = true;
+    feedback.textContent = "";
+    fieldset.querySelectorAll(".answer-option").forEach(label => label.classList.remove("is-correct", "is-wrong"));
+    checkedResults.delete(fieldset.dataset.question);
+  };
+  const setCheckMode = mode => {
+    checkMode = mode;
+    quizRoot.querySelectorAll("[data-mode]").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
     });
+    form.querySelectorAll(".check-question").forEach(button => { button.hidden = mode !== "individual"; });
+    form.querySelector(".check-all").hidden = mode !== "all";
+    form.querySelectorAll(".quiz-question").forEach(clearQuestionFeedback);
+    quizRoot.querySelector("#quizResult").textContent = "";
+    updateProgress();
+  };
+  quizRoot.querySelectorAll("[data-mode]").forEach(button => {
+    button.addEventListener("click", () => {
+      if (button.dataset.mode !== checkMode) setCheckMode(button.dataset.mode);
+    });
+  });
+  form.addEventListener("click", event => {
+    const button = event.target.closest(".check-question");
+    if (!button) return;
+    const question = questionsById.get(button.closest(".quiz-question").dataset.question);
+    if (question) gradeQuestion(question);
+    updateProgress();
+  });
+  form.addEventListener("input", event => {
+    const fieldset = event.target.closest(".quiz-question");
+    if (!fieldset || !event.target.matches("input")) return;
+    clearQuestionFeedback(fieldset);
+    quizRoot.querySelector("#quizResult").textContent = "";
+    updateProgress();
+  });
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    if (checkMode !== "all") return;
+    gradableQuestions.forEach(gradeQuestion);
+    const { answered, correct } = updateProgress();
 
     const result = quizRoot.querySelector("#quizResult");
     result.textContent = answered === gradableQuestions.length
       ? `You got ${correct} of ${gradableQuestions.length} correct.`
       : `You answered ${answered} of ${gradableQuestions.length}. Answer the remaining questions and check again.`;
-    quizRoot.querySelector(".quiz-progress").textContent = `${answered} of ${gradableQuestions.length} answered`;
   });
 
   quizRoot.querySelector("#resetQuiz").addEventListener("click", () => {
     form.reset();
-    form.querySelectorAll(".question-feedback").forEach(feedback => { feedback.hidden = true; feedback.textContent = ""; });
-    form.querySelectorAll(".answer-option").forEach(label => label.classList.remove("is-correct", "is-wrong"));
+    form.querySelectorAll(".quiz-question").forEach(clearQuestionFeedback);
     quizRoot.querySelector("#quizResult").textContent = "";
-    quizRoot.querySelector(".quiz-progress").textContent = "Choose your answers, then check your work.";
+    updateProgress();
   });
 }
 

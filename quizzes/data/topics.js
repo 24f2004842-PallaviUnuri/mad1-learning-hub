@@ -13,5 +13,6 @@ window.MAD1_TOPICS = [
   { id: "sqlalchemy", title: "Flask & SQLAlchemy", description: "Models, relationships, and database operations with SQLAlchemy." },
   { id: "frontend-integration", title: "Frontend Integration", description: "Connecting browser code and Flask using the Fetch API." },
   { id: "testing-deployment", title: "Testing & Deployment", description: "Application tests, logging, and deployment concepts." },
+  { id: "git", title: "Git & GitHub", description: "Version control, branches, commits, and merging." },
   { id: "numerical", title: "Numerical", description: "Calculation based questions from across MAD1 topics." }
 ];

@@ -9,6 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script src="quizzes/data/topics.js" defer></script>
+  <script src="assets/js/quiz-catalog.js" defer></script>
+  <script src="assets/js/home-pyq.js" defer></script>
   <script src="assets/js/app.js" defer></script>
 </head>
 <body>
@@ -24,14 +27,8 @@
         <p class="nav-label">LEARNING PATHS</p>
         <a class="nav-link" href="#subjects"><span class="nav-icon orange">▣</span> Explore topics</a>
         <a class="nav-link" href="topics/css/index.html"><span class="nav-icon purple">◈</span> CSS notes <span class="nav-arrow">↗</span></a>
-        <a class="nav-link" href="quizzes/index.html"><span class="nav-icon orange">✓</span> Practice questions <span class="nav-arrow">↗</span></a>
-        <p class="nav-label">COMING NEXT</p>
-        <span class="nav-link muted"><span class="nav-icon">⌘</span> HTML <small>Soon</small></span>
-        <span class="nav-link muted"><span class="nav-icon">JS</span> JavaScript <small>Soon</small></span>
-        <span class="nav-link muted"><span class="nav-icon">Py</span> Python <small>Soon</small></span>
-        <span class="nav-link muted"><span class="nav-icon">Fl</span> Flask <small>Soon</small></span>
-        <span class="nav-link muted"><span class="nav-icon">DB</span> Databases <small>Soon</small></span>
-        <span class="nav-link muted"><span class="nav-icon">Git</span> Git & GitHub <small>Soon</small></span>
+        <a class="nav-link" href="topics/flask/index.html"><span class="nav-icon purple">Fl</span> Flask notes <span class="nav-arrow">↗</span></a>
+        <a class="nav-link" href="quizzes/index.html"><span class="nav-icon orange">✓</span> Previous Year Questions <span class="nav-arrow">↗</span></a>
       </nav>
       <div class="sidebar-note">
         <span class="note-emoji">✦</span>
@@ -61,8 +58,8 @@
           <h1>Learn. <span>Practice.</span><br>Build something <em>great.</em></h1>
           <p class="hero-description">A growing collection of clear notes, practical examples and quick references for your learning journey.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#subjects">Explore topics <span>↗</span></a>
-            <a class="button button-secondary" href="topics/css/index.html">Open CSS notes <span>→</span></a>
+            <a class="button button-primary" href="quizzes/index.html">Practice PYQs <span>↗</span></a>
+            <a class="button button-secondary" href="#subjects">Explore notes <span>→</span></a>
           </div>
           <div class="hero-meta"><span class="meta-avatars"><i>H</i><i>C</i><i>JS</i></span><span>Build your foundations, one topic at a time.</span></div>
         </div>
@@ -85,43 +82,42 @@
         </div>
       </section>
 
+      <section class="pyq-section" id="pyq">
+        <div class="pyq-panel">
+          <div class="pyq-intro">
+            <p class="section-kicker">MAD1 · QUESTION BANK</p>
+            <h2>Previous Year Questions <span>(PYQs)</span></h2>
+            <p>Practise past-paper questions by topic, check your answers and review the explanations.</p>
+            <div class="pyq-stats" aria-live="polite">
+              <div><strong id="pyqTotal">…</strong><span>Total questions</span></div>
+              <div><strong id="pyqTopics">…</strong><span>Topics with questions</span></div>
+            </div>
+            <a class="button button-primary" href="quizzes/index.html">Browse PYQs <span>↗</span></a>
+          </div>
+          <div class="pyq-tips">
+            <h3>Get the most out of practice</h3>
+            <ol>
+              <li><strong>Choose a topic.</strong> Start with one you are studying or find difficult.</li>
+              <li><strong>Try before checking.</strong> Check one by one for learning or check all answers for a timed session.</li>
+              <li><strong>Review and repeat.</strong> Read explanations, revisit mistakes and try again later.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
       <section class="content-section" id="subjects">
         <div class="section-heading">
-          <div><p class="section-kicker">YOUR LEARNING LIBRARY</p><h2>Explore topics<span>.</span></h2><p class="section-subtitle">Choose a subject and start building your understanding.</p></div>
-          <span class="section-count">01 / 08 SUBJECTS ACTIVE</span>
+          <div><p class="section-kicker">YOUR LEARNING LIBRARY</p><h2>Explore topics<span>.</span></h2><p class="section-subtitle">Open the available notes and examples.</p></div>
+          <span class="section-count">02 NOTES AVAILABLE</span>
         </div>
         <div class="topic-grid" id="topicGrid">
-          <a class="topic-card topic-html coming" href="#" data-search="html elements forms semantic markup">
-            <div class="topic-top"><span class="topic-icon html-icon">5</span><span class="topic-status">Coming soon</span></div>
-            <h3>HTML</h3><p>Structure, elements, forms and semantic web pages.</p><span class="card-bottom">Explore learning path <b>↗</b></span>
-          </a>
           <a class="topic-card topic-css featured" href="topics/css/index.html" data-search="css selectors box model flexbox grid styling">
             <div class="topic-top"><span class="topic-icon css-icon">3</span><span class="topic-status live">Available now</span></div>
             <h3>CSS</h3><p>Selectors, styling, layout systems and responsive design.</p><span class="card-bottom">Explore learning path <b>↗</b></span>
           </a>
-          <a class="topic-card topic-js coming" href="#" data-search="javascript functions arrays dom events">
-            <div class="topic-top"><span class="topic-icon js-icon">JS</span><span class="topic-status">Coming soon</span></div>
-            <h3>JavaScript</h3><p>Programming fundamentals and interactive web pages.</p><span class="card-bottom">Explore learning path <b>↗</b></span>
-          </a>
-          <a class="topic-card topic-python coming" href="#" data-search="python programming fundamentals">
-            <div class="topic-top"><span class="topic-icon python-icon">Py</span><span class="topic-status">Coming soon</span></div>
-            <h3>Python</h3><p>Core programming concepts, functions and problem solving.</p><span class="card-bottom">Explore learning path <b>↗</b></span>
-          </a>
-          <a class="topic-card topic-flask coming" href="#" data-search="flask backend routing jinja templates">
-            <div class="topic-top"><span class="topic-icon flask-icon">Fl</span><span class="topic-status">Coming soon</span></div>
+          <a class="topic-card topic-flask featured" href="topics/flask/index.html" data-search="flask backend routing jinja templates blueprints">
+            <div class="topic-top"><span class="topic-icon flask-icon">Fl</span><span class="topic-status live">Available now</span></div>
             <h3>Flask</h3><p>Routes, templates, requests and building web apps.</p><span class="card-bottom">Explore learning path <b>↗</b></span>
-          </a>
-          <a class="topic-card topic-db coming" href="#" data-search="database sql sqlite joins">
-            <div class="topic-top"><span class="topic-icon db-icon">DB</span><span class="topic-status">Coming soon</span></div>
-            <h3>Databases</h3><p>SQL, SQLite, relationships and data management.</p><span class="card-bottom">Explore learning path <b>↗</b></span>
-          </a>
-          <a class="topic-card topic-git coming" href="#" data-search="git github version control collaboration">
-            <div class="topic-top"><span class="topic-icon git-icon">⌘</span><span class="topic-status">Coming soon</span></div>
-            <h3>Git & GitHub</h3><p>Version control, branches and collaboration workflows.</p><span class="card-bottom">Explore learning path <b>↗</b></span>
-          </a>
-          <a class="topic-card topic-web coming" href="#" data-search="web concepts http api client server cookies">
-            <div class="topic-top"><span class="topic-icon web-icon">&lt;/&gt;</span><span class="topic-status">Coming soon</span></div>
-            <h3>Web concepts</h3><p>HTTP, APIs, client-server architecture and the web.</p><span class="card-bottom">Explore learning path <b>↗</b></span>
           </a>
         </div>
         <p class="no-results" id="noResults" hidden>No matching topics. Try another search.</p>

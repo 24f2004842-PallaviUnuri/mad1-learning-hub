@@ -50,6 +50,34 @@ window.MAD1_QUIZ_BANKS["html"] = {
   ],
   "answer": ["a", "c"],
   "explanation": "Inside a form, a button defaults to submit. Disabled inputs are omitted from form data, read-only inputs are still submitted, and required does not apply to hidden inputs."
-},
+},{
+  "id": "6406531231111",
+  "type": "single",
+  "topic": "HTML accessibility principles",
+  "prompt": "Which accessibility principle is most directly supported by the label and associated help text?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Perceivable"
+    },
+    {
+      "id": "b",
+      "text": "Operable"
+    },
+    {
+      "id": "c",
+      "text": "Understandable"
+    },
+    {
+      "id": "d",
+      "text": "Robust"
+    }
+  ],
+  "answer": [
+    "c"
+  ],
+  "explanation": "The descriptive label and help text make the input's purpose understandable.",
+  "code": "<form>\n  <label for=\"search-input\">Search for a word:</label>\n  <input type=\"text\" id=\"search-input\" placeholder=\"Type a word to search\"\n         aria-describedby=\"search-help\" required />\n  <small id=\"search-help\">Enter a word to find relevant results.</small>\n  <button type=\"submit\">Start Search</button>\n</form>"
+}
 ]
 };

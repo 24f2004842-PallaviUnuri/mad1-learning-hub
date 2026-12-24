@@ -17,6 +17,12 @@
 
 The script refreshes the HTML pages beside the Markdown files. Numbered headings such as `# 1. Basic selectors` become links in the page sidebar. Use `# 1.1 Subcategory` for an indented link. Commit the edited Markdown and generated HTML together.
 
+## Edit Flask notes
+
+Edit `topics/flask/blueprints.md`, then run `python scripts/render_markdown.py --subject Flask` from the repository root. Commit the Markdown and generated HTML together. Numbered headings appear in the sidebar automatically.
+
+To add another Flask topic, create a new `.md` file in `topics/flask/` with a `title` in its front matter. Run the renderer and add a link to the new page in `topics/flask/index.html`.
+
 ## Add another CSS topic
 
 Create a file such as `topics/css/flexbox.md` with a title at the top:
@@ -63,6 +69,8 @@ images: [
 Use `images` inside an option object for multiple images in that answer. The existing single-image `image` field still works.
 
 For multiple-select questions, add `type: "multiple"` and list every correct option ID in `answer`, for example `answer: ["a", "c"]`. The quiz uses checkboxes and awards a point when the selected set exactly matches the answer. Questions with multiple answer IDs also use checkboxes automatically. A block with an empty `options` list can provide shared context and is excluded from scoring.
+
+For a numeric short answer, use `type: "numeric"` and put the expected number in `answer`, such as `answer: ["8.33"]`. No options are needed. State any rounding requirements in the prompt.
 
 Use `\n` in a question’s `prompt`, `supportingText`, or an option’s `text` to start a new line in the quiz.
 

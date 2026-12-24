@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Modern Application Development — approachable notes, examples and developer resources.">
+  <meta name="description" content="MAD1 study notes on CSS selectors and Flask blueprints, with topic-wise previous year questions, code examples and answer explanations.">
   <title>Modern Application Development | Learn. Practice. Build.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="quizzes/data/topics.js" defer></script>
   <script src="assets/js/quiz-catalog.js" defer></script>
+  <script src="assets/js/progress.js" defer></script>
   <script src="assets/js/home-pyq.js" defer></script>
   <script src="assets/js/app.js" defer></script>
 </head>
@@ -43,11 +44,6 @@
         <button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button>
         <div class="breadcrumb">Learning space <span>/</span> Overview</div>
         <div class="top-actions">
-          <label class="search-box">
-            <span>⌕</span>
-            <input id="topicSearch" type="search" placeholder="Search topics..." aria-label="Search topics">
-            <kbd>⌘ K</kbd>
-          </label>
           <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">☼</button>
         </div>
       </header>
@@ -56,7 +52,7 @@
         <div class="hero-copy">
           <div class="eyebrow"><span class="eyebrow-dot"></span> Modern Application Development · Learning resources</div>
           <h1>Learn. <span>Practice.</span><br>Build something <em>great.</em></h1>
-          <p class="hero-description">A growing collection of clear notes, practical examples and quick references for your learning journey.</p>
+          <p class="hero-description">Revise Modern Application Development with CSS and Flask notes, code examples and topic-wise previous year questions with explanations.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="quizzes/index.html">Practice PYQs <span>↗</span></a>
             <a class="button button-secondary" href="#subjects">Explore notes <span>→</span></a>
@@ -103,6 +99,26 @@
             </ol>
           </div>
         </div>
+        <div class="study-dashboard" id="studyDashboard">
+          <div class="dashboard-heading">
+            <div><p class="section-kicker">YOUR STUDY ACTIVITY</p><h2>Your progress</h2></div>
+            <button class="button button-secondary" id="resetProgress" type="button">Reset progress</button>
+          </div>
+          <div class="dashboard-stats" aria-live="polite">
+            <div><strong id="progressAttempted">…</strong><span>Attempted</span></div>
+            <div><strong id="progressCorrect">…</strong><span>Correct</span></div>
+            <div><strong id="progressAccuracy">…</strong><span>Accuracy</span></div>
+            <div><strong id="progressBookmarks">…</strong><span>Bookmarked</span></div>
+            <div><strong id="progressTopics">…</strong><span>Topics started</span></div>
+          </div>
+          <progress id="overallProgress" max="1" value="0" aria-label="Overall practice completion"></progress>
+          <div class="dashboard-actions">
+            <a class="button button-primary" id="resumePractice" href="quizzes/index.html">Resume practice →</a>
+            <a class="button button-secondary" href="quizzes/practice.html?mode=bookmarks">Saved questions</a>
+            <a class="button button-secondary" href="quizzes/practice.html?mode=mistakes">Review mistakes</a>
+          </div>
+          <p class="storage-note">Progress and bookmarks are saved in this browser.</p>
+        </div>
       </section>
 
       <section class="content-section" id="subjects">
@@ -111,16 +127,15 @@
           <span class="section-count">02 NOTES AVAILABLE</span>
         </div>
         <div class="topic-grid" id="topicGrid">
-          <a class="topic-card topic-css featured" href="topics/css/index.html" data-search="css selectors box model flexbox grid styling">
+          <a class="topic-card topic-css featured" href="topics/css/index.html">
             <div class="topic-top"><span class="topic-icon css-icon">3</span><span class="topic-status live">Available now</span></div>
-            <h3>CSS</h3><p>Selectors, styling, layout systems and responsive design.</p><span class="card-bottom">Explore learning path <b>↗</b></span>
+            <h3>CSS</h3><p>Explore CSS selectors, combinators, pseudo-classes and specificity with examples.</p><span class="card-bottom">Explore learning path <b>↗</b></span>
           </a>
-          <a class="topic-card topic-flask featured" href="topics/flask/index.html" data-search="flask backend routing jinja templates blueprints">
+          <a class="topic-card topic-flask featured" href="topics/flask/index.html">
             <div class="topic-top"><span class="topic-icon flask-icon">Fl</span><span class="topic-status live">Available now</span></div>
-            <h3>Flask</h3><p>Routes, templates, requests and building web apps.</p><span class="card-bottom">Explore learning path <b>↗</b></span>
+            <h3>Flask</h3><p>Learn how Flask blueprints organize routes, with a small registration example.</p><span class="card-bottom">Explore learning path <b>↗</b></span>
           </a>
         </div>
-        <p class="no-results" id="noResults" hidden>No matching topics. Try another search.</p>
       </section>
       <footer class="page-footer"><span>© MAD Learning Hub</span><span>Learn at your pace <b>✦</b></span></footer>
     </main>

@@ -3,9 +3,9 @@
   const dataUrl = new URL("../../quizzes/data/", document.currentScript.src);
   const topics = window.MAD1_TOPICS || [];
   const loads = new Map();
-  const count = bank => bank.questions.filter(question =>
+  const questionIds = bank => bank.questions.filter(question =>
     (question.type === "numeric" || question.options?.length) && question.answer?.length
-  ).length;
+  ).map(question => question.id);
 
   window.MAD1LoadBank = id => {
     if (!topics.some(topic => topic.id === id)) return Promise.reject(new Error("Unknown topic"));
@@ -27,6 +27,7 @@
 
   window.MAD1QuestionCatalog = Promise.all(topics.map(async topic => {
     const bank = await window.MAD1LoadBank(topic.id);
-    return { ...topic, count: count(bank) };
+    const ids = questionIds(bank);
+    return { ...topic, ids, count: ids.length };
   })).then(entries => entries.filter(topic => topic.count > 0));
 })();

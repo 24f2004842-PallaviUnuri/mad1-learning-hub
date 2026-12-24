@@ -1,9 +1,6 @@
 const themeButton = document.querySelector("#themeToggle");
 const menuButton = document.querySelector("#menuToggle");
 const sidebar = document.querySelector("#sidebar");
-const searchInput = document.querySelector("#topicSearch");
-const topicCards = [...document.querySelectorAll(".topic-card")];
-const noResults = document.querySelector("#noResults");
 
 // Theme preference is stored locally in the browser.
 let savedTheme = "light";
@@ -37,21 +34,6 @@ if (menuButton && sidebar) {
   });
 }
 
-// Search filters the topic cards on the homepage.
-if (searchInput && topicCards.length) {
-  searchInput.addEventListener("input", () => {
-    const query = searchInput.value.trim().toLowerCase();
-    let visible = 0;
-    topicCards.forEach(card => {
-      const text = `${card.innerText} ${card.dataset.search || ""}`.toLowerCase();
-      const match = text.includes(query);
-      card.hidden = !match;
-      if (match) visible++;
-    });
-    if (noResults) noResults.hidden = visible !== 0;
-  });
-}
-
 // Copy each code example on the CSS notes page.
 document.querySelectorAll(".copy-button").forEach(button => {
   button.addEventListener("click", async () => {
@@ -79,16 +61,6 @@ if (cursor && window.matchMedia("(pointer:fine)").matches) {
     element.addEventListener("mouseleave", () => cursor.classList.remove("is-hovering"));
   });
 }
-
-// Keyboard shortcut: Ctrl/Cmd + K focuses topic search.
-document.addEventListener("keydown", event => {
-  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-    if (searchInput) {
-      event.preventDefault();
-      searchInput.focus();
-    }
-  }
-});
 
 // Highlight the current heading in the page's section navigation.
 const sectionLinks = [...document.querySelectorAll(".section-nav-link")];

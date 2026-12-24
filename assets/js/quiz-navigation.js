@@ -36,10 +36,24 @@ window.MAD1QuestionCatalog.then(availableTopics => {
       const count = document.createElement("span");
       count.className = "card-question-count";
       count.textContent = `${topic.count} ${topic.count === 1 ? "question" : "questions"}`;
+      const progress = document.createElement("div");
+      progress.className = "topic-progress";
+      const progressText = document.createElement("span");
+      const bar = document.createElement("progress");
+      bar.max = topic.count;
+      bar.setAttribute("aria-label", `${topic.title} completion`);
+      const refresh = () => {
+        const stats = window.MAD1Progress.stats(topic.id, new Set(topic.ids));
+        bar.value = stats.attempted;
+        progressText.textContent = `${stats.attempted}/${topic.count} attempted · ${stats.attempted ? stats.accuracy + "% accuracy" : "Not started"}`;
+      };
+      refresh();
+      window.addEventListener("mad1-progress-change", refresh);
+      progress.append(progressText, bar);
       const action = document.createElement("span");
       action.className = "section-card-link";
       action.textContent = "Open practice ↗";
-      card.append(number, title, description, count, action);
+      card.append(number, title, description, count, progress, action);
       topicGrid.append(card);
     }
   });

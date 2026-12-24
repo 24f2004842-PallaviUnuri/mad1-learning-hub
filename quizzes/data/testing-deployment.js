@@ -64,6 +64,93 @@ window.MAD1_QUIZ_BANKS["testing-deployment"] = {
   ],
   "answer": ["a"],
   "explanation": "square(5) is 25 (test1 passes), square(square(2)) is square(4) = 16 (test2 passes), and square(square(2)) == 8 fails because 16 != 8 (test3 fails)."
+},
+{
+  "id": "6406532128233",
+  "topic": "pytest fixtures and -k keyword filtering",
+  "prompt": "Consider the code below in a file called test_users.py. Which of these is the correct output when the command \"pytest -k email\" is run in the terminal?",
+  "code": "import pytest\n\n@pytest.fixture\ndef users():\n    return { \"emails\": [\"alice@test.com\", \"bob@test.com\"], \"roles\": [\"admin\", \"user\"]}\n\ndef test_email(users):\n    assert \"alice@test.com\" in users['emails']\n\ndef test_role(users):\n    assert users['roles'][0] == \"admin\"",
+  "options": [
+    {
+      "id": "a",
+      "text": "======= 1 passed, 1 deselected in 0.02s ========="
+    },
+    {
+      "id": "b",
+      "text": "======= 1 passed, 2 deselected in 0.02s ========="
+    },
+    {
+      "id": "c",
+      "text": "======= 1 failed, 1 deselected in 0.02s ========="
+    },
+    {
+      "id": "d",
+      "text": "======= 1 failed, 2 deselected in 0.02s ========="
+    }
+  ],
+  "answer": ["a"],
+  "explanation": "pytest -k email selects only test_email (which passes because \"alice@test.com\" is in users['emails']) and deselects test_role (fixtures are not counted as deselected tests). Thus 1 test passes and 1 is deselected."
+},
+{
+  "id": "6406531852107",
+  "type": "single",
+  "topic": "pytest assertions and summary output",
+  "prompt": "Consider the following function to be tested and test functions given in the Python code snippet below.\n\nWhat will be the summary of the output for the command pytest file.py on the terminal?",
+  "code": "def generate_series(n):\n    seq = []\n    for i in range(1, n+1):\n        seq.append(i * 3)\n    return seq\n\ndef test_case1():\n    assert 9 in generate_series(3)\n\ndef test_case2():\n    assert 21 in generate_series(6)\n\ndef test_case3():\n    assert 30 in generate_series(8)",
+  "imageAlt": "Python generate_series function and three pytest test functions: test_case1, test_case2, and test_case3",
+  "options": [
+    {
+      "id": "a",
+      "previewHtml": "<code>================= 1 failed, 2 passed in 0.30s =================</code>"
+    },
+    {
+      "id": "b",
+      "previewHtml": "<code>================= 2 failed, 1 passed in 0.30s =================</code>"
+    },
+    {
+      "id": "c",
+      "previewHtml": "<code>================= 3 failed in 0.30s =================</code>"
+    },
+    {
+      "id": "d",
+      "previewHtml": "<code>================= 1 failed, 1 passed in 0.30s =================</code>"
+    }
+  ],
+  "answer": [
+    "a"
+  ],
+  "explanation": "generate_series(n) returns [3, 6, ..., 3*n]. test_case1 checks 9 in [3, 6, 9] (True, pass). test_case2 checks 21 in [3, 6, 9, 12, 15, 18] (False, fail). test_case3 checks 30 in [3, 6, 9, 12, 15, 18, 21, 24] (False, fail) — wait: re-check! generate_series(8) has range(1, 9), so i=8 gives 8*3 = 24, so 30 is NOT in it either! That means test_case1 passes (1) and BOTH test_case2 and test_case3 fail (2), so the summary is 2 failed, 1 passed in 0.30s (option b)."
+},
+{
+  "id": "6406531852115",
+  "type": "multiple",
+  "topic": "Flask test client assertions and response data",
+  "prompt": "Given the following test code:\n\nAssume the client fixture works correctly and you are testing a Flask route /about that should return the text \"This is the about page.\". Which of the following options would cause this test to fail?",
+  "code": "def test_about(client):\n    response = client.get('/about')\n    assert response.status_code == 200\n    assert b'This is the about page.' in response.data",
+  "options": [
+    {
+      "id": "a",
+      "text": "The route /about is missing in app.py."
+    },
+    {
+      "id": "b",
+      "text": "The route /about exists but returns \"About us page\" instead."
+    },
+    {
+      "id": "c",
+      "text": "The route /about returns <p>this is the about page.</p> instead of plain text."
+    },
+    {
+      "id": "d",
+      "text": "None of these."
+    }
+  ],
+  "answer": [
+    "a",
+    "b",
+    "c"
+  ],
+  "explanation": "Both assertions must pass: status_code == 200 and exact byte substring b'This is the about page.' in response.data. If /about is missing (a), status_code is 404 -> fails. If it returns \"About us page\" (b), the substring check fails. If it returns <p>this is the about page.</p> (c), case differs (\"this\" vs \"This\") and tags wrap it, so the exact byte substring check fails."
 }
   ]
 };

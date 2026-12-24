@@ -49,9 +49,30 @@ Copy a question object from `css.js` into the target file’s `questions` list. 
 }
 ```
 
-For a question or an option, you can also add `code` or `image`. Save images in a folder named for the topic, such as `assets/images/questions/css/`. Use a path relative to `quizzes/practice.html`, for example `../assets/images/questions/css/example.png`. Add `imageAlt` for a description. The current quiz uses one answer per question.
+For a question or an option, you can also add `code` or `image`. Save images in a folder named for the topic, such as `assets/images/questions/css/`. Use a path relative to `quizzes/practice.html`, for example `../assets/images/questions/css/example.png`. Add `imageAlt` for a description.
+
+For several images, use `images` on the question or option. Images appear in the order listed. Each entry can be a path string or an object with `src`, `alt`, and an optional `caption`.
+
+```js
+images: [
+  { src: "../assets/images/questions/sql/customers.png", alt: "Customers table", caption: "Customers" },
+  { src: "../assets/images/questions/sql/orders.png", alt: "Orders table", caption: "Orders" }
+]
+```
+
+Use `images` inside an option object for multiple images in that answer. The existing single-image `image` field still works.
+
+For multiple-select questions, add `type: "multiple"` and list every correct option ID in `answer`, for example `answer: ["a", "c"]`. The quiz uses checkboxes and awards a point when the selected set exactly matches the answer. Questions with multiple answer IDs also use checkboxes automatically. A block with an empty `options` list can provide shared context and is excluded from scoring.
 
 Use `\n` in a question’s `prompt`, `supportingText`, or an option’s `text` to start a new line in the quiz.
+
+For options that show a rendered list or formatted output, use `previewHtml` in place of `text`. The preview supports lists, paragraphs, bold, emphasis, code, and link appearance. Links in previews cannot be opened.
+
+Code previews can use `<pre><code>...</code></pre>` with background and text colors, padding, rounded corners, and a solid left border. The renderer preserves those styles on code blocks.
+
+```js
+{ id: "a", previewHtml: "<ol><li><a>DASHBOARD</a></li><li><a>SETTINGS</a></li></ol>" }
+```
 
 ## Add a practice topic
 

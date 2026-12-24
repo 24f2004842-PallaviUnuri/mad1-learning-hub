@@ -15,6 +15,36 @@ window.MAD1_QUIZ_BANKS["web-fundamentals"] = {
       ],
       answer: ["a"],
       explanation: "ftp is a protocol, 127.0.0.1 is the loopback IP, <b> is an HTML element, the seek address is a web domain, and @app.route is a decorator."
+    },
+    {
+  "id": "6406532128239",
+  "type": "multiple",
+  "topic": "Document Object Model (DOM)",
+  "prompt": "Which of the following statements are true about DOM? Assume the JavaScript runs after the HTML has been parsed.",
+  "options": [
+    {
+      "id": "a",
+      "text": "Changing the DOM value changes the HTML source file."
+    },
+    {
+      "id": "b",
+      "text": "JS can interact with DOM elements."
+    },
+    {
+      "id": "c",
+      "text": "DOM is created before the JS is executed."
+    },
+    {
+      "id": "d",
+      "text": "DOM is created after the JS is executed."
+    },
+    {
+      "id": "e",
+      "text": "HTML and DOM are identical."
     }
+  ],
+  "answer": ["b", "c"],
+  "explanation": "JavaScript can interact with DOM elements. Under the stated assumption, the DOM has been created before the script runs. Changing the DOM does not change the original HTML source file, and the DOM is a representation of the HTML."
+}
   ]
 };

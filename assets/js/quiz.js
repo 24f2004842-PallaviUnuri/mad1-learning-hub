@@ -5,20 +5,9 @@ const currentTopic = (window.MAD1_TOPICS || []).find(topic => topic.id === reque
 
 if (quizRoot && currentTopic) {
   document.title = `${currentTopic.title} Practice | MAD Learning Hub`;
-  const bankScript = document.createElement("script");
-  bankScript.src = `data/${currentTopic.id}.js`;
-  bankScript.onload = () => {
-    const bank = window.MAD1_QUIZ_BANKS?.[currentTopic.id];
-    if (!bank || !Array.isArray(bank.questions)) {
-      quizRoot.textContent = "This topic’s question file could not be read. Please choose another topic.";
-      return;
-    }
-    renderQuiz(bank);
-  };
-  bankScript.onerror = () => {
+  window.MAD1LoadBank(currentTopic.id).then(renderQuiz).catch(() => {
     quizRoot.textContent = "This topic’s questions could not be loaded. Return to the practice topics and try again.";
-  };
-  document.head.append(bankScript);
+  });
 } else if (quizRoot) {
   renderQuiz(null);
 }
@@ -30,18 +19,70 @@ if (quizRoot && quizData && quizData.questions.length) {
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[char]);
   const formatText = value => escapeHTML(String(value).replace(/\\r\\n|\\n|\\r/g, "\n"));
+  const isMultiple = question => question.type === "multiple" || question.type === "multi-select" || (question.answer?.length || 0) > 1;
+  const renderImages = (images, defaultAlt, className) => (Array.isArray(images) ? images : []).map((image, index) => {
+    const item = typeof image === "string" ? { src: image } : image;
+    if (!item?.src) return "";
+    const alt = item.alt || `${defaultAlt} ${index + 1}`;
+    return `<figure class="${className}"><img src="${escapeHTML(item.src)}" alt="${escapeHTML(alt)}" loading="lazy">${item.caption ? `<figcaption>${escapeHTML(item.caption)}</figcaption>` : ""}</figure>`;
+  }).join("");
+  const gradableQuestions = quizData.questions.filter(question => question.options?.length && question.answer?.length);
+  const renderPreview = value => {
+    const template = document.createElement("template");
+    template.innerHTML = value;
+    const allowed = new Set(["ol", "ul", "li", "p", "span", "strong", "em", "code", "br"]);
+    const previewStyle = node => {
+      const style = node.style;
+      const declarations = [];
+      const color = /^(#[\da-f]{3,8}|rgba?\([\d\s,.%]+\)|[a-z]{1,20})$/i;
+      const length = /^\d{1,3}(?:\.\d+)?px$/;
+      const add = (property, value, pattern) => {
+        if (value && pattern.test(value)) declarations.push(`${property}:${value}`);
+      };
+      add("background-color", style.backgroundColor, color);
+      add("color", style.color, color);
+      if (style.padding && style.padding.split(/\s+/).every(part => length.test(part))) {
+        declarations.push(`padding:${style.padding}`);
+      }
+      add("border-radius", style.borderRadius, length);
+      add("border-left-width", style.borderLeftWidth, length);
+      if (style.borderLeftStyle === "solid") declarations.push("border-left-style:solid");
+      add("border-left-color", style.borderLeftColor, color);
+      add("font-size", style.fontSize, length);
+      if (["inline", "inline-block", "block"].includes(style.display)) declarations.push(`display:${style.display}`);
+      if (["uppercase", "lowercase", "capitalize", "none"].includes(style.textTransform)) {
+        declarations.push(`text-transform:${style.textTransform}`);
+      }
+      return declarations.length ? ` style="${escapeHTML(declarations.join(";"))}"` : "";
+    };
+    const renderNode = node => {
+      if (node.nodeType === Node.TEXT_NODE) return escapeHTML(node.textContent);
+      if (node.nodeType !== Node.ELEMENT_NODE) return "";
+      const tag = node.tagName.toLowerCase();
+      if (tag === "script" || tag === "style") return "";
+      const content = [...node.childNodes].map(renderNode).join("");
+      if (tag === "a") return `<span class="preview-link">${content}</span>`;
+      if (tag === "br") return "<br>";
+      if (tag === "pre") return `<pre class="preview-code"${previewStyle(node)}>${content}</pre>`;
+      if (tag === "code") return `<code${previewStyle(node)}>${content}</code>`;
+      if (tag === "div" || tag === "span") return `<span class="preview-box"${previewStyle(node)}>${content}</span>`;
+      return allowed.has(tag) ? `<${tag}>${content}</${tag}>` : content;
+    };
+    return [...template.content.childNodes].map(renderNode).join("");
+  };
 
   quizRoot.innerHTML = `
     <div class="quiz-heading">
       <p class="section-kicker">MAD1 · TOPIC PRACTICE</p>
       <h1>${escapeHTML(currentTopic.title)}</h1>
       <p>${escapeHTML(currentTopic.description)}</p>
-      <div class="quiz-progress" aria-live="polite">Choose one answer for each question, then check your work.</div>
+      <p class="quiz-question-count">${gradableQuestions.length} ${gradableQuestions.length === 1 ? "question" : "questions"}</p>
+      <div class="quiz-progress" aria-live="polite">Choose your answers, then check your work.</div>
     </div>
     <form id="quizForm">
       ${quizData.questions.map((question, index) => `
         <fieldset class="quiz-question" data-question="${escapeHTML(question.id)}">
-          <legend><span class="question-number">${String(index + 1).padStart(2, "0")}</span><span>${escapeHTML(question.topic)}</span></legend>
+          <legend><span class="question-number">${question.options?.length ? String(index + 1).padStart(2, "0") : "✦"}</span><span>${escapeHTML(question.topic)}</span></legend>
           <p class="question-prompt">${formatText(question.prompt)}</p>
           ${question.code ? `<div class="quiz-code-card">
             <div class="code-card-head"><span>Code example</span><button type="button" class="quiz-copy-button" aria-live="polite">Copy code</button></div>
@@ -49,14 +90,18 @@ if (quizRoot && quizData && quizData.questions.length) {
           </div>` : ""}
           ${question.supportingText ? `<p class="question-supporting">${formatText(question.supportingText)}</p>` : ""}
           ${question.image ? `<figure class="question-image"><img src="${escapeHTML(question.image)}" alt="${escapeHTML(question.imageAlt || "Question image")}" loading="lazy"><figcaption>Question reference image</figcaption></figure>` : ""}
+          ${renderImages(question.images, "Question reference image", "question-image")}
+          ${question.options?.length ? `<p class="selection-hint">${isMultiple(question) ? "Select all that apply" : "Select one answer"}</p>` : ""}
           <div class="answer-list">
-            ${question.options.map(option => `
+            ${(question.options || []).map(option => `
               <label class="answer-option">
-                <input type="radio" name="${escapeHTML(question.id)}" value="${escapeHTML(option.id)}">
+                <input type="${isMultiple(question) ? "checkbox" : "radio"}" name="${escapeHTML(question.id)}" value="${escapeHTML(option.id)}">
                 <span class="answer-option-content">
                   ${option.text ? `<span>${formatText(option.text)}</span>` : ""}
                   ${option.code ? `<code>${escapeHTML(option.code)}</code>` : ""}
+                  ${option.previewHtml ? `<span class="option-preview${/<pre(?:\s|>)/i.test(option.previewHtml) ? " has-code" : ""}${/<div(?:\s|>)/i.test(option.previewHtml) ? " has-box" : ""}">${renderPreview(option.previewHtml)}</span>` : ""}
                   ${option.image ? `<img src="${escapeHTML(option.image)}" alt="${escapeHTML(option.imageAlt || "Answer option image")}" loading="lazy">` : ""}
+                  ${renderImages(option.images, "Answer option image", "option-image")}
                 </span>
               </label>
             `).join("")}
@@ -110,33 +155,38 @@ if (quizRoot && quizData && quizData.questions.length) {
     let answered = 0;
     let correct = 0;
 
-    quizData.questions.forEach(question => {
+    gradableQuestions.forEach(question => {
       const fieldset = form.querySelector(`[data-question="${CSS.escape(question.id)}"]`);
-      const selected = fieldset.querySelector(`input[name="${CSS.escape(question.id)}"]:checked`);
+      const selected = [...fieldset.querySelectorAll(".answer-option input:checked")];
       const feedback = fieldset.querySelector(".question-feedback");
       const labels = [...fieldset.querySelectorAll(".answer-option")];
       labels.forEach(label => label.classList.remove("is-correct", "is-wrong"));
       feedback.hidden = false;
 
-      if (!selected) {
+      if (!selected.length) {
         feedback.className = "question-feedback needs-answer";
         feedback.textContent = "Choose an answer to see the explanation.";
         return;
       }
 
       answered++;
-      const isCorrect = question.answer.includes(selected.value);
+      const selectedIds = selected.map(input => input.value);
+      const isCorrect = selectedIds.length === question.answer.length && question.answer.every(id => selectedIds.includes(id));
       if (isCorrect) correct++;
-      selected.closest(".answer-option").classList.add(isCorrect ? "is-correct" : "is-wrong");
+      labels.forEach(label => {
+        const input = label.querySelector("input");
+        if (question.answer.includes(input.value)) label.classList.add("is-correct");
+        else if (input.checked) label.classList.add("is-wrong");
+      });
       feedback.className = `question-feedback ${isCorrect ? "is-correct" : "is-wrong"}`;
-      feedback.textContent = `${isCorrect ? "Correct." : `Not quite. Correct answer: ${question.answer.map(id => question.options.find(option => option.id === id)?.text || id).join(", ")}.`} ${question.explanation}`;
+      feedback.textContent = `${isCorrect ? "Correct." : `Not quite. Correct answer: ${question.answer.map(id => question.options.find(option => option.id === id)?.text || `Option ${id.toUpperCase()}`).join(", ")}.`} ${question.explanation}`;
     });
 
     const result = quizRoot.querySelector("#quizResult");
-    result.textContent = answered === quizData.questions.length
-      ? `You got ${correct} of ${quizData.questions.length} correct.`
-      : `You answered ${answered} of ${quizData.questions.length}. Answer the remaining questions and check again.`;
-    quizRoot.querySelector(".quiz-progress").textContent = `${answered} of ${quizData.questions.length} answered`;
+    result.textContent = answered === gradableQuestions.length
+      ? `You got ${correct} of ${gradableQuestions.length} correct.`
+      : `You answered ${answered} of ${gradableQuestions.length}. Answer the remaining questions and check again.`;
+    quizRoot.querySelector(".quiz-progress").textContent = `${answered} of ${gradableQuestions.length} answered`;
   });
 
   quizRoot.querySelector("#resetQuiz").addEventListener("click", () => {
@@ -144,7 +194,7 @@ if (quizRoot && quizData && quizData.questions.length) {
     form.querySelectorAll(".question-feedback").forEach(feedback => { feedback.hidden = true; feedback.textContent = ""; });
     form.querySelectorAll(".answer-option").forEach(label => label.classList.remove("is-correct", "is-wrong"));
     quizRoot.querySelector("#quizResult").textContent = "";
-    quizRoot.querySelector(".quiz-progress").textContent = "Choose one answer for each question, then check your work.";
+    quizRoot.querySelector(".quiz-progress").textContent = "Choose your answers, then check your work.";
   });
 }
 
@@ -155,6 +205,7 @@ if (quizRoot && (!quizData || !quizData.questions.length)) {
       <p class="section-kicker">MAD1 · TOPIC PRACTICE</p>
       <h1>${String(sectionName).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char])}</h1>
       <p>${currentTopic ? "No questions have been added to this topic yet." : "Choose a topic from the practice library."}</p>
+      ${currentTopic ? '<p class="quiz-question-count">0 questions</p>' : ""}
     </div>
     <div class="quiz-empty">
       <span class="note-emoji">✦</span>

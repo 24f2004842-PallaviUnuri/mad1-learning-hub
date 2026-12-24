@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Modern Application Development — approachable notes, examples and developer resources.">
+  <title>Modern Application Development | Learn. Practice. Build.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html" aria-label="MAD Learning Hub home">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span><strong>MAD</strong><small>Learning Hub</small></span>
+      </a>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="index.html"><span class="nav-icon">⌂</span> Home</a>
+        <p class="nav-label">LEARNING PATHS</p>
+        <a class="nav-link" href="#subjects"><span class="nav-icon orange">▣</span> Explore topics</a>
+        <a class="nav-link" href="topics/css/index.html"><span class="nav-icon purple">◈</span> CSS notes <span class="nav-arrow">↗</span></a>
+        <p class="nav-label">COMING NEXT</p>
+        <span class="nav-link muted"><span class="nav-icon">⌘</span> HTML <small>Soon</small></span>
+        <span class="nav-link muted"><span class="nav-icon">JS</span> JavaScript <small>Soon</small></span>
+        <span class="nav-link muted"><span class="nav-icon">Py</span> Python <small>Soon</small></span>
+        <span class="nav-link muted"><span class="nav-icon">Fl</span> Flask <small>Soon</small></span>
+        <span class="nav-link muted"><span class="nav-icon">DB</span> Databases <small>Soon</small></span>
+        <span class="nav-link muted"><span class="nav-icon">Git</span> Git & GitHub <small>Soon</small></span>
+      </nav>
+      <div class="sidebar-note">
+        <span class="note-emoji">✦</span>
+        <strong>Keep learning!</strong>
+        <p>Small steps. Strong foundations.</p>
+      </div>
+      <div class="sidebar-footer">Made with <span>♥</span> for MAD</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb">Learning space <span>/</span> Overview</div>
+        <div class="top-actions">
+          <label class="search-box">
+            <span>⌕</span>
+            <input id="topicSearch" type="search" placeholder="Search topics..." aria-label="Search topics">
+            <kbd>⌘ K</kbd>
+          </label>
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">☼</button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Modern Application Development · Learning resources</div>
+          <h1>Learn. <span>Practice.</span><br>Build something <em>great.</em></h1>
+          <p class="hero-description">A growing collection of clear notes, practical examples and quick references for your learning journey.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#subjects">Explore topics <span>↗</span></a>
+            <a class="button button-secondary" href="topics/css/index.html">Open CSS notes <span>→</span></a>
+          </div>
+          <div class="hero-meta"><span class="meta-avatars"><i>H</i><i>C</i><i>JS</i></span><span>Build your foundations, one topic at a time.</span></div>
+        </div>
+        <div class="hero-art" aria-label="Decorative illustration of a browser window and code">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="floating-tag tag-html">HTML5</div>
+          <div class="floating-tag tag-css">CSS3</div>
+          <div class="floating-tag tag-js">JS</div>
+          <div class="browser-card">
+            <div class="browser-top"><span></span><span></span><span></span><b>your-next-idea.dev</b></div>
+            <div class="browser-body">
+              <div class="code-line short"></div><div class="code-line long"></div>
+              <div class="code-line medium"></div><div class="code-line short pink"></div>
+              <div class="code-line long"></div><div class="code-line medium green"></div>
+              <div class="code-symbol">&lt;/&gt;</div>
+            </div>
+          </div>
+          <div class="art-spark spark-a">✳</div><div class="art-spark spark-b">✦</div>
+          <div class="art-caption">ideas into interfaces <span>↗</span></div>
+        </div>
+      </section>
+
+      <section class="content-section" id="subjects">
+        <div class="section-heading">
+          <div><p class="section-kicker">YOUR LEARNING LIBRARY</p><h2>Explore topics<span>.</span></h2><p class="section-subtitle">Choose a subject and start building your understanding.</p></div>
+          <span class="section-count">01 / 08 SUBJECTS ACTIVE</span>
+        </div>
+        <div class="topic-grid" id="topicGrid">
+          <a class="topic-card topic-html coming" href="#" data-search="html elements forms semantic markup">
+            <div class="topic-top"><span class="topic-icon html-icon">5</span><span class="topic-status">Coming soon</span></div>
+            <h3>HTML</h3><p>Structure, elements, forms and semantic web pages.</p><span class="card-bottom">Explore learning path <b>↗</b></span>
+          </a>
+          <a class="topic-card topic-css featured" href="topics/css/index.html" data-search="css selectors box model flexbox grid styling">
+            <div class="topic-top"><span class="topic-icon css-icon">3</span><span class="topic-status live">Available now</span></div>
+            <h3>CSS</h3><p>Selectors, styling, layout systems and responsive design.</p><span class="card-bottom">Explore learning path <b>↗</b></span>
+          </a>
+          <a class="topic-card topic-js coming" href="#" data-search="javascript functions arrays dom events">
+            <div class="topic-top"><span class="topic-icon js-icon">JS</span><span class="topic-status">Coming soon</span></div>
+            <h3>JavaScript</h3><p>Programming fundamentals and interactive web pages.</p><span class="card-bottom">Explore learning path <b>↗</b></span>
+          </a>
+          <a class="topic-card topic-python coming" href="#" data-search="python programming fundamentals">
+            <div class="topic-top"><span class="topic-icon python-icon">Py</span><span class="topic-status">Coming soon</span></div>
+            <h3>Python</h3><p>Core programming concepts, functions and problem solving.</p><span class="card-bottom">Explore learning path <b>↗</b></span>
+          </a>
+          <a class="topic-card topic-flask coming" href="#" data-search="flask backend routing jinja templates">
+            <div class="topic-top"><span class="topic-icon flask-icon">Fl</span><span class="topic-status">Coming soon</span></div>
+            <h3>Flask</h3><p>Routes, templates, requests and building web apps.</p><span class="card-bottom">Explore learning path <b>↗</b></span>
+          </a>
+          <a class="topic-card topic-db coming" href="#" data-search="database sql sqlite joins">
+            <div class="topic-top"><span class="topic-icon db-icon">DB</span><span class="topic-status">Coming soon</span></div>
+            <h3>Databases</h3><p>SQL, SQLite, relationships and data management.</p><span class="card-bottom">Explore learning path <b>↗</b></span>
+          </a>
+          <a class="topic-card topic-git coming" href="#" data-search="git github version control collaboration">
+            <div class="topic-top"><span class="topic-icon git-icon">⌘</span><span class="topic-status">Coming soon</span></div>
+            <h3>Git & GitHub</h3><p>Version control, branches and collaboration workflows.</p><span class="card-bottom">Explore learning path <b>↗</b></span>
+          </a>
+          <a class="topic-card topic-web coming" href="#" data-search="web concepts http api client server cookies">
+            <div class="topic-top"><span class="topic-icon web-icon">&lt;/&gt;</span><span class="topic-status">Coming soon</span></div>
+            <h3>Web concepts</h3><p>HTTP, APIs, client-server architecture and the web.</p><span class="card-bottom">Explore learning path <b>↗</b></span>
+          </a>
+        </div>
+        <p class="no-results" id="noResults" hidden>No matching topics. Try another search.</p>
+      </section>
+      <footer class="page-footer"><span>© MAD Learning Hub</span><span>Learn at your pace <b>✦</b></span></footer>
+    </main>
+  </div>
+</body>
+</html>

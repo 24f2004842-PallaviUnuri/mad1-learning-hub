@@ -1,0 +1,82 @@
+const themeButton = document.querySelector("#themeToggle");
+const menuButton = document.querySelector("#menuToggle");
+const sidebar = document.querySelector("#sidebar");
+const searchInput = document.querySelector("#topicSearch");
+const topicCards = [...document.querySelectorAll(".topic-card")];
+const noResults = document.querySelector("#noResults");
+
+// Theme preference is stored locally in the browser.
+const savedTheme = localStorage.getItem("mad1-theme");
+if (savedTheme === "dark") document.body.classList.add("dark");
+if (themeButton) {
+  themeButton.textContent = document.body.classList.contains("dark") ? "☾" : "☼";
+  themeButton.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    const dark = document.body.classList.contains("dark");
+    themeButton.textContent = dark ? "☾" : "☼";
+    localStorage.setItem("mad1-theme", dark ? "dark" : "light");
+  });
+}
+
+// Mobile sidebar.
+if (menuButton && sidebar) {
+  menuButton.addEventListener("click", () => sidebar.classList.toggle("open"));
+  document.addEventListener("click", (event) => {
+    if (!sidebar.contains(event.target) && !menuButton.contains(event.target)) {
+      sidebar.classList.remove("open");
+    }
+  });
+}
+
+// Search filters the topic cards on the homepage.
+if (searchInput && topicCards.length) {
+  searchInput.addEventListener("input", () => {
+    const query = searchInput.value.trim().toLowerCase();
+    let visible = 0;
+    topicCards.forEach(card => {
+      const text = `${card.innerText} ${card.dataset.search || ""}`.toLowerCase();
+      const match = text.includes(query);
+      card.hidden = !match;
+      if (match) visible++;
+    });
+    if (noResults) noResults.hidden = visible !== 0;
+  });
+}
+
+// Copy each code example on the CSS notes page.
+document.querySelectorAll(".copy-button").forEach(button => {
+  button.addEventListener("click", async () => {
+    const code = button.closest(".code-card").querySelector("code").innerText;
+    try {
+      await navigator.clipboard.writeText(code);
+      button.textContent = "Copied!";
+      setTimeout(() => button.textContent = "Copy code", 1400);
+    } catch {
+      button.textContent = "Select code to copy";
+      setTimeout(() => button.textContent = "Copy code", 1600);
+    }
+  });
+});
+
+// Small custom cursor for mouse/trackpad users.
+const cursor = document.querySelector(".cursor-dot");
+if (cursor && window.matchMedia("(pointer:fine)").matches) {
+  window.addEventListener("mousemove", event => {
+    cursor.style.left = `${event.clientX}px`;
+    cursor.style.top = `${event.clientY}px`;
+  });
+  document.querySelectorAll("a,button,input").forEach(element => {
+    element.addEventListener("mouseenter", () => cursor.classList.add("is-hovering"));
+    element.addEventListener("mouseleave", () => cursor.classList.remove("is-hovering"));
+  });
+}
+
+// Keyboard shortcut: Ctrl/Cmd + K focuses topic search.
+document.addEventListener("keydown", event => {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+    if (searchInput) {
+      event.preventDefault();
+      searchInput.focus();
+    }
+  }
+});

@@ -1,6 +1,8 @@
-# MAD Learning Hub
+# mad1-learning-hub
 
-MAD Learning Hub is a study website for **Modern Application Development (MAD1)**. It combines CSS selector and Flask blueprint notes with a topic-wise bank of previous year questions (PYQs). Use the code examples, answer checks and explanations to revise for exams.
+**Website** — [Open MAD1 Learning Hub](https://24f2004842-pallaviunuri.github.io/MAD1-notes-for-ta-session/)
+
+MAD1 Learning Hub is a study website for **Modern Application Development (MAD1)**. It combines CSS selector and Flask blueprint notes with a topic-wise bank of previous year questions (PYQs). Use the code examples, answer checks and explanations to revise for exams.
 
 ## What you can explore
 

@@ -108,6 +108,9 @@ def main() -> None:
             destination = source_file.with_suffix(".html")
             destination.write_text(render_page(title, body, source_file, subject), encoding="utf-8")
             print(f"Rendered {source_file.relative_to(ROOT)} -> {destination.relative_to(ROOT)}")
+    if not args.subject:
+        from render_week_notes import render_week_notes
+        render_week_notes()
 
 
 if __name__ == "__main__":

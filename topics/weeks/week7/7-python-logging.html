@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python Logging | MAD Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script src="../../../assets/js/app.js" defer></script>
+</head>
+<body>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../../../index.html"><span class="brand-mark">&lt;/&gt;</span><span><strong>MAD</strong><small>Learning Hub</small></span></a>
+      <nav class="side-nav" aria-label="Week-wise notes">
+        <a class="nav-link" href="../../../index.html"><span class="nav-icon">⌂</span> Home</a>
+        <a class="nav-link" href="../index.html"><span class="nav-icon orange">▣</span> Week-wise overview</a>
+        <p class="nav-label">WEEKS</p>
+        <a class="nav-link" href="../week1/index.html"><span class="nav-icon purple">1</span> Week 1</a>
+        <a class="nav-link" href="../week2/index.html"><span class="nav-icon purple">2</span> Week 2</a>
+        <a class="nav-link" href="../week3/index.html"><span class="nav-icon purple">3</span> Week 3</a>
+        <a class="nav-link" href="../week4/index.html"><span class="nav-icon purple">4</span> Week 4</a>
+        <a class="nav-link" href="../week5/index.html"><span class="nav-icon purple">5</span> Week 5</a>
+        <a class="nav-link" href="../week6/index.html"><span class="nav-icon purple">6</span> Week 6</a>
+        <a class="nav-link active" href="../week7/index.html"><span class="nav-icon purple">7</span> Week 7</a>
+        <a class="nav-link" href="../week8/index.html"><span class="nav-icon purple">8</span> Week 8</a>
+        <a class="nav-link" href="../week9/index.html"><span class="nav-icon purple">9</span> Week 9</a>
+        <a class="nav-link" href="../week10/index.html"><span class="nav-icon purple">10</span> Week 10</a>
+        <p class="nav-label">WEEK NOTES</p>
+        <a class="nav-link active" href="7-python-logging.html"><span class="nav-icon purple">◈</span> Python Logging</a>
+      </nav>
+      <div class="sidebar-footer">Made with <span>♥</span> for MAD</div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button><a class="breadcrumb" href="../index.html">Week-wise notes <span>/</span> Python Logging</a><div class="top-actions"><button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">☼</button></div></header>
+      <article class="lesson-content markdown-content"><h1 id="python-logging">Python Logging</h1>
+<p>Logging records events while a program runs. It helps you understand what happened, find errors and follow the sequence of operations. Unlike a plain <code>print()</code>, a log message has a severity level and can be filtered or formatted.</p>
+<h1 id="1-start-with-a-log-message">1. Start with a log message</h1>
+<p>Python includes the <code>logging</code> module.</p>
+<pre><code class="language-python">import logging
+
+logging.warning(&quot;A value is missing&quot;)
+logging.error(&quot;Calculation failed&quot;)
+</code></pre>
+<p>With the usual default configuration, WARNING and ERROR appear. The default threshold is WARNING, so DEBUG and INFO are normally hidden.</p>
+<h1 id="2-understand-the-levels">2. Understand the levels</h1>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th style="text-align: right;">Value</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEBUG</td>
+<td style="text-align: right;">10</td>
+<td>Detailed information for tracing execution</td>
+</tr>
+<tr>
+<td>INFO</td>
+<td style="text-align: right;">20</td>
+<td>A normal event, such as a completed calculation</td>
+</tr>
+<tr>
+<td>WARNING</td>
+<td style="text-align: right;">30</td>
+<td>Something unexpected that may need attention</td>
+</tr>
+<tr>
+<td>ERROR</td>
+<td style="text-align: right;">40</td>
+<td>An operation failed</td>
+</tr>
+<tr>
+<td>CRITICAL</td>
+<td style="text-align: right;">50</td>
+<td>A serious failure</td>
+</tr>
+</tbody>
+</table>
+<p>The configured threshold includes messages at that level and above.</p>
+<ul>
+<li>DEBUG shows all five levels.</li>
+<li>INFO shows INFO, WARNING, ERROR and CRITICAL.</li>
+<li>WARNING shows WARNING, ERROR and CRITICAL.</li>
+<li>ERROR shows ERROR and CRITICAL.</li>
+<li>CRITICAL shows only CRITICAL.</li>
+</ul>
+<h1 id="3-set-the-level-with-basicconfig">3. Set the level with basicConfig</h1>
+<pre><code class="language-python">import logging
+
+logging.basicConfig(level=logging.INFO)
+logging.debug(&quot;Starting&quot;)
+logging.info(&quot;Processing&quot;)
+logging.warning(&quot;Value is missing&quot;)
+</code></pre>
+<p>Output on the default logging stream</p>
+<pre><code class="language-text">INFO:root:Processing
+WARNING:root:Value is missing
+</code></pre>
+<p>DEBUG is below INFO and is filtered out. For a fresh script, <code>basicConfig</code> sets up the root logger. If handlers already exist, calling it again usually has no effect unless configured with <code>force=True</code>. Flask and test runners may already configure logging.</p>
+<h1 id="4-read-the-message-format">4. Read the message format</h1>
+<pre><code class="language-python">import logging
+
+logging.basicConfig(
+    level=logging.INFO,
+    format=&quot;%(levelname)s:%(name)s:%(message)s&quot;
+)
+logging.info(&quot;Ready&quot;)
+</code></pre>
+<p>This prints <code>INFO:root:Ready</code> on the logging stream.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%(levelname)s</code></td>
+<td>Severity name, such as INFO</td>
+</tr>
+<tr>
+<td><code>%(name)s</code></td>
+<td>Logger name, such as root</td>
+</tr>
+<tr>
+<td><code>%(message)s</code></td>
+<td>The message after inserting arguments</td>
+</tr>
+<tr>
+<td><code>%(asctime)s</code></td>
+<td>Time of the log record</td>
+</tr>
+</tbody>
+</table>
+<p>For example, <code>format="%(asctime)s - %(levelname)s - %(message)s"</code> adds a timestamp. The exact time changes each run. Logging normally writes to standard error, while <code>print()</code> normally writes to standard output.</p>
+<h1 id="5-insert-values-into-messages">5. Insert values into messages</h1>
+<pre><code class="language-python">import logging
+
+logging.basicConfig(level=logging.INFO)
+number = 7
+logging.info(&quot;Processing number: %d&quot;, number)
+</code></pre>
+<p>The message becomes <code>Processing number: 7</code>. The logging module formats the arguments when it needs the message. A log call does not stop a function or return a result for you.</p>
+<h1 id="6-follow-branches-and-command-line-arguments">6. Follow branches and command-line arguments</h1>
+<p>Consider a fresh script named <code>calculate.py</code>.</p>
+<pre><code class="language-python">import logging
+import sys
+
+logging.basicConfig(
+    level=logging.WARNING,
+    format=&quot;%(levelname)s - %(message)s&quot;
+)
+
+def calculate(number):
+    logging.debug(&quot;Starting calculation&quot;)
+    logging.info(&quot;Processing number: %d&quot;, number)
+    if number == 0:
+        logging.warning(&quot;Cannot divide by zero&quot;)
+        return None
+    if number &lt; 0:
+        logging.error(&quot;Negative number: %d&quot;, number)
+        return None
+    result = 100 / number
+    logging.info(&quot;Calculation completed&quot;)
+    return result
+
+try:
+    number = int(sys.argv[1])
+    result = calculate(number)
+    if result is not None:
+        print(&quot;Result:&quot;, result)
+except IndexError:
+    logging.critical(&quot;No argument provided&quot;)
+except ValueError:
+    logging.error(&quot;Argument must be an integer&quot;)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Visible output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>python calculate.py -5</code></td>
+<td><code>ERROR - Negative number: -5</code></td>
+</tr>
+<tr>
+<td><code>python calculate.py 0</code></td>
+<td><code>WARNING - Cannot divide by zero</code></td>
+</tr>
+<tr>
+<td><code>python calculate.py 4</code></td>
+<td><code>Result: 25.0</code></td>
+</tr>
+<tr>
+<td><code>python calculate.py</code></td>
+<td><code>CRITICAL - No argument provided</code></td>
+</tr>
+<tr>
+<td><code>python calculate.py abc</code></td>
+<td><code>ERROR - Argument must be an integer</code></td>
+</tr>
+</tbody>
+</table>
+<p>For <code>-5</code>, the DEBUG and INFO calls run but are filtered. The negative branch logs ERROR and returns None, so the print statement is skipped. The zero branch is not taken. For <code>4</code>, the INFO completion message is hidden and the result is printed.</p>
+<h1 id="7-solve-output-questions-step-by-step">7. Solve output questions step by step</h1>
+<ol>
+<li>Find the effective logging level in <code>basicConfig</code> or the logger configuration.</li>
+<li>Read the command-line arguments and convert them if the code does so.</li>
+<li>Follow only the branches that execute, including early returns and exceptions.</li>
+<li>List the log calls reached in order.</li>
+<li>Remove messages below the threshold.</li>
+<li>Include any separate <code>print()</code> output and apply the requested format.</li>
+</ol>
+<p>For purpose questions, remember that logging records events for later inspection. Recording an event does not itself change application behaviour.</p>
+<h1 id="8-practice-checks">8. Practice checks</h1>
+<h2 id="check-1">Check 1</h2>
+<pre><code class="language-python">import logging
+logging.basicConfig(level=logging.INFO, format=&quot;%(message)s&quot;)
+logging.debug(&quot;A&quot;)
+logging.info(&quot;B&quot;)
+logging.warning(&quot;C&quot;)
+</code></pre>
+<p>What appears?</p>
+<ul>
+<li>A. A, B and C</li>
+<li>B. B and C</li>
+<li>C. C only</li>
+</ul>
+<p><strong>Answer — B.</strong> DEBUG is below INFO. INFO and WARNING meet the threshold.</p>
+<h2 id="check-2">Check 2</h2>
+<pre><code class="language-python">import logging
+logging.basicConfig(level=logging.ERROR, format=&quot;%(message)s&quot;)
+logging.warning(&quot;Retrying&quot;)
+logging.error(&quot;Failed&quot;)
+logging.critical(&quot;Stopped&quot;)
+</code></pre>
+<p><strong>Answer —</strong> <code>Failed</code> followed by <code>Stopped</code>. WARNING is below ERROR.</p>
+<h2 id="check-3">Check 3</h2>
+<p>In the <code>calculate.py</code> example, what changes when the threshold is INFO and the argument is <code>-5</code>?</p>
+<p><strong>Answer —</strong> The INFO message <code>Processing number: -5</code> appears before the ERROR. DEBUG remains hidden and the function returns before the completion message.</p>
+<h2 id="check-4">Check 4</h2>
+<p>Why might a program show a result even when all its INFO messages are hidden?</p>
+<p><strong>Answer —</strong> A separate <code>print()</code> is not controlled by the logging threshold.</p></article>
+      <footer class="page-footer"><span>© MAD Learning Hub</span><a href="../../../index.html">Back to home ↑</a></footer>
+    </main>
+  </div>
+</body>
+</html>

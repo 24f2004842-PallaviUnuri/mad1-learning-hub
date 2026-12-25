@@ -1,5 +1,23 @@
 # Editing and publishing guide
 
+## Add week-wise notes
+
+Place Markdown files in the corresponding folder, such as `topics/weeks/week6/`.
+Use one file per topic, for example `6-rest-apis.md`. Start each file with a title.
+Keep `index.html` for the generated week overview and avoid naming a note `index.md`.
+
+```markdown
+---
+title: REST APIs
+---
+
+Write your notes here.
+```
+
+From the repository root, run `python scripts/render_week_notes.py`.
+Commit the Markdown and generated HTML files together. The main
+`python scripts/render_markdown.py` command also rebuilds the week index.
+
 ## Edit CSS notes
 
 1. Edit a Markdown file in `topics/css/`, such as `selectors.md`.
